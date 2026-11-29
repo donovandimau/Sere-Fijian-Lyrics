@@ -1,2 +1,8 @@
 
 dist/
+
+# secrets and local settings
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
