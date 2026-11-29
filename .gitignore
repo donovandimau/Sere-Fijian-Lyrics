@@ -1,7 +1,7 @@
 
 dist/
 
-# secrets and local settings
+# Keep secrets out of git (Creator Watch, 29 Nov 2026)
 .env
 .env.*
 !.env.example
