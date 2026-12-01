@@ -2,8 +2,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { DIMS, MODEL_LOCAL, normaliseQuestion, prepare, quantise, queryText, rank, songDoc, textHash } from '../worker/semantic.js';
+import { ANSWER_VERSION, DIMS, INSTRUCTION, MIN_SCORE, MODEL_LOCAL, normaliseQuestion, prepare, quantise, queryText, rank, songDoc, textHash } from '../worker/semantic.js';
 import { loadSongs } from '../scripts/load-songs.mjs';
+
+test('junk is kept out: no place name in the instruction, a cut-off, and a cache key that changes with both', () => {
+  // "a Fijian song" in the instruction made "ok", "123" and "asdf qwer" score above real searches.
+  assert.doesNotMatch(INSTRUCTION, /fiji/i);
+  assert.ok(MIN_SCORE >= 0.4 && MIN_SCORE < 0.6, `cut-off ${MIN_SCORE}`);
+  assert.notEqual(ANSWER_VERSION, textHash(INSTRUCTION + '|' + (MIN_SCORE + 0.01)));
+  const worker = readFileSync(new URL('../worker/index.js', import.meta.url), 'utf8');
+  assert.match(worker, /score >= MIN_SCORE/);
+  assert.match(worker, /ANSWER_VERSION/);
+});
 
 test('quantised vectors rank like the originals', () => {
   const a = Array.from({ length: 1024 }, (_, i) => Math.sin(i));
