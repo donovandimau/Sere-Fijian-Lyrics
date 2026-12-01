@@ -1,0 +1,3 @@
+# Never copied into the published site (read by scripts/cf-static-assets.mjs).
+# worker/ is the /api/meaning server code and its song vectors: wrangler bundles it as the Worker.
+worker
