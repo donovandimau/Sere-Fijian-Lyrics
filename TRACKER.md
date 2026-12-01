@@ -82,3 +82,5 @@ Added TRACKER.md merge=union while preserving other Git attributes. Git attribut
 - 2026-11-13 — Claude — Switched links to sister apps from *.vercel.app to their dimau-fintech.com addresses (security rules keep both).
 
 - 2026-11-27 (Claude): DONE — install-to-phone (manifest + icons) and shared Share button (dimau-share.js).
+
+- 2026-12-01 — Claude — **Photos move and grow; boxes light up on hover** (Ops task 1772; Donovan: "Every image is to animate and expand, and all content is to light up when you hover over them", then "Merge, then roll out"). Shared Dimau glow kit added unchanged from Dimau-Fintech PR 865: `dimau-glow.js` + `dimau-glow.css`, loaded in index.html. Content photos drift, grow and brighten on hover and open full size in a frosted-glass box on click or tap; photo cards get a moving picture; cards, panels and tiles light up with a sky-blue glow on hover or keyboard focus. Logos, header, nav, maps and canvases are left alone; `data-no-glow` opts anything out; reduced motion keeps the glow only. Checks: page/build tests (1 files): 0 pass, 1 fail (base: 1 fail).
