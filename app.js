@@ -36,7 +36,20 @@ const pages=Math.max(1,Math.ceil(catalogue.length/pageSize));cataloguePage=Math.
 $("catalogue-count").textContent=`${catalogue.length} entr${catalogue.length===1?"y":"ies"}`;
 $("catalogue-page").textContent=`Page ${cataloguePage+1} of ${pages}`;
 $("catalogue-previous").disabled=cataloguePage===0;$("catalogue-next").disabled=cataloguePage>=pages-1;
-$("catalogue").innerHTML=catalogue.slice(cataloguePage*pageSize,(cataloguePage+1)*pageSize).map(catCard).join("")||'<p class="empty">No catalogue entries match your search.</p>'}
+$("catalogue").innerHTML=catalogue.slice(cataloguePage*pageSize,(cataloguePage+1)*pageSize).map(catCard).join("")||'<p class="empty">No catalogue entries match your search.</p>';
+meaning(t,new Set([...r,...catalogue].map(s=>s.id)))}
+// Search by meaning (/api/meaning, see worker/index.js): songs close to what was typed even without the same words.
+// Shown under the word results, never instead of them; songs already listed there are left out. Quietly hidden on any error.
+let meaningTimer=0,meaningAsked="",meaningShown="";
+function meaning(t,shown){clearTimeout(meaningTimer);const block=$("meaning-block");
+ if(t!==meaningShown)block.hidden=true;
+ if(t.length<3||t.length>160){meaningAsked="";return}
+ meaningTimer=setTimeout(async()=>{meaningAsked=t;let ids=[];
+  try{const res=await fetch("/api/meaning?q="+encodeURIComponent(t));if(res.ok)ids=((await res.json()).results||[]).map(x=>x.id)}catch{}
+  if(meaningAsked!==t)return;
+  const songs=ids.filter(id=>!shown.has(id)).map(id=>SONG_LIST.find(s=>s.id===id)||CAT.find(s=>s.id===id)).filter(s=>s&&pass(s)).slice(0,8);
+  $("meaning").innerHTML=songs.map(s=>SONG_LIST.includes(s)?featureCard(s):catCard(s)).join("");
+  $("meaning-count").textContent=`${songs.length} song${songs.length==1?"":"s"}`;meaningShown=t;block.hidden=!songs.length},450)}
 q.addEventListener("input",()=>{cataloguePage=0;render()});
 const jump=d=>{cataloguePage+=d;render();$("catalogue-heading").scrollIntoView({behavior:"smooth",block:"start"})};
 $("catalogue-previous").addEventListener("click",()=>jump(-1));$("catalogue-next").addEventListener("click",()=>jump(1));

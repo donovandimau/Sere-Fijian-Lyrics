@@ -1,3 +1,11 @@
+## 2026-12-01 — Search by meaning ("Close in meaning")
+
+Claude, Ops task 1738 (Donovan: "set up embeddings for sere too"; same design as the museum, PR 994, and Lawa, PR 13). Under the word results the song library now shows **Close in meaning**: up to 8 songs whose title, labels or words are close to what was typed, even without the same words (e.g. "a sad goodbye song" → Isa Lei, "war dance" → Rara Ni Valu beside the Cibi word matches). Songs already in the word results are left out; filters still apply; any error just hides the section.
+- All 499 songs (4 full-lyric songs + 495 catalogue entries) are embedded **on the PC with Ollama** `qwen3-embedding:0.6b`: `node scripts/embed-songs.mjs` (about 2 minutes; only new or changed songs on later runs). Text per song: title, artist, the categories.js labels, and for full songs the English translation and first Fijian lines (`worker/semantic.js`, `songDoc`). Vectors: `worker/meaning/vectors.bin` (int8, 512 dims, 250 KB) + `meta.json`, committed.
+- `worker/index.js` answers only `GET /api/meaning?q=` (3–160 characters): it embeds the search with the same model on **Workers AI** (`ai` binding) and returns song ids and scores, never text; scores under 0.5 are dropped; cached at the edge for a day; nothing logged. Every other path is a static file as before (`run_worker_first: /api/*`). `cloudflare/publish-ignore` keeps `worker/` out of the published files.
+- **After adding or editing songs, run the embedding script**, or `tests/meaning.test.mjs` fails and the new song is found only by words.
+- Known limit: random letters (e.g. "asdf qwer") still bring up a few loosely related songs; off-topic questions (laptops, pizza, car repair, football) bring nothing.
+
 ## 2026-11-22 — Up Next
 
 Codex claimed Dimau Ops task 1455. Show the upcoming songs, add any song with Play Next, and reorder with Up and Down on phone and desktop while the track keeps playing. Preserve the existing playlist revision and music motion.

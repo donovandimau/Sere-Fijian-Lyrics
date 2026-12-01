@@ -1,15 +1,20 @@
 // Cloudflare Workers Builds: every merge to main runs
 //   node scripts/cf-static-assets.mjs --copy --out dist
 // (only the public site files go into dist/, plus _headers/_redirects copied from cloudflare/)
-// and then `npx wrangler deploy`. Static files only: no main and no routes
-// (sere.dimau-fintech.com is attached in Cloudflare).
+// and then `npx wrangler deploy`. No routes (sere.dimau-fintech.com is attached in Cloudflare).
+// worker/index.js answers only /api/meaning (search by meaning, Workers AI for the question);
+// every other path is a static file from dist/, served without running the Worker.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "sere",
+  "main": "worker/index.js",
   "compatibility_date": "2026-11-01",
+  "ai": { "binding": "AI" },
   // Ops Room live check: writes dist/ops-build.json after the site build.\n  "build": { "command": "node scripts/ops-build-marker.mjs dist donovandimau/Sere-Fijian-Lyrics" },
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
     "html_handling": "auto-trailing-slash"
   }
 }
