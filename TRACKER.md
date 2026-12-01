@@ -37,6 +37,7 @@ Added TRACKER.md merge=union while preserving other Git attributes. Git attribut
 > Work that applies to **every** project (shared rules, rollouts, new-project checklist) lives on the main board: `donovandimau/dimau-ops` → `ALL-PROJECTS.md`. Check it too, and tick this project off there when you apply a rollout here.
 
 ## Project
+- 2026-12-02 (Claude, Ops task 1826): Midjourney photo (`sere-photo-20261202-1536.webp` / `-800.webp`) right under the home-page hero (search and filters), full 2:1 picture, 20px card radius; style.css tag `?v=20261202-photo`; PR open, not merged.
 - Ops Room card: `culture-fijian-lyrics`
 - Code: https://github.com/donovandimau/sere
 - Live: https://fijian-lyrics-site.vercel.app

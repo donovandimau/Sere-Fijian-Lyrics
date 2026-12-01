@@ -31,6 +31,7 @@ main{max-width:72rem;margin:auto;padding:0 1rem 2rem}
 .stats{display:flex;justify-content:center;gap:.6rem;flex-wrap:wrap;margin-top:1.25rem}
 .stats span{background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:.35rem .9rem;font-size:.88rem;color:var(--muted);backdrop-filter:blur(8px)}
 .stats b{color:var(--deep);font-family:Manrope,sans-serif}
+.hero-photo{margin:0 0 .5rem}.hero-photo img{display:block;width:100%;height:auto;aspect-ratio:2/1;border-radius:20px;box-shadow:var(--shadow)}
 .block{margin-top:2rem}
 .block-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:1rem}
 .block-head h2{margin:0;font-size:1.5rem;color:var(--deep);letter-spacing:-.02em}
