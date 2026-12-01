@@ -10,7 +10,7 @@
  */
 import vectors from './meaning/vectors.bin';
 import meta from './meaning/meta.json';
-import { MAX_QUESTION, MIN_SCORE, MODEL_CLOUD, normaliseQuestion, prepare, queryText, rank } from './semantic.js';
+import { ANSWER_VERSION, MAX_QUESTION, MIN_SCORE, MODEL_CLOUD, normaliseQuestion, prepare, queryText, rank } from './semantic.js';
 
 const rows = new Int8Array(vectors);
 const headers = {
@@ -31,7 +31,7 @@ export default {
     const q = normaliseQuestion(raw);
     if (q.length < 3 || raw.length > MAX_QUESTION * 2) return reply({ error: 'question_length', min: 3, max: MAX_QUESTION }, 400);
 
-    const cacheKey = new Request(`${url.origin}/api/meaning?v=${meta.version}&q=${encodeURIComponent(q)}`);
+    const cacheKey = new Request(`${url.origin}/api/meaning?v=${meta.version}-${ANSWER_VERSION}&q=${encodeURIComponent(q)}`);
     const cache = caches.default;
     const hit = await cache.match(cacheKey);
     if (hit) return hit;

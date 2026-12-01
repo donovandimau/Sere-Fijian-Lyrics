@@ -13,8 +13,15 @@ export const MODEL_LOCAL = 'qwen3-embedding:0.6b';            // Ollama, used fo
 export const MODEL_CLOUD = '@cf/qwen/qwen3-embedding-0.6b';   // Workers AI, used for each question
 export const DIMS = 512;                                      // first 512 of 1,024 (Matryoshka cut)
 export const MAX_QUESTION = 160;                              // longer than any title or remembered line
-export const MIN_SCORE = 0.5;                                 // below this the page shows nothing
-export const INSTRUCTION = 'Given a search for a Fijian song, retrieve the songs that match it by meaning, mood, occasion or theme';
+// No "Fijian" in the instruction: with it, junk ("ok", "123", "test", "asdf qwer") scored 0.59–0.62, above
+// many real searches, so no cut-off could separate them. Measured 1 Dec 2026 with this wording on 25 real
+// searches and 25 off-topic ones: at 0.47, 15 real searches keep results and no off-topic one shows any.
+// The real searches left out mostly found the wrong songs anyway ("rotuman song", "hindi song",
+// "song about the sea", "happy party song"); the word search above still runs for them.
+export const MIN_SCORE = 0.47;                                // below this the page shows nothing
+export const INSTRUCTION = 'Given a search, retrieve the songs that match it by meaning, mood, occasion or theme';
+/** Changes when the instruction or the cut-off changes, so cached answers never outlive either. */
+export const ANSWER_VERSION = textHash(INSTRUCTION + '|' + MIN_SCORE);
 
 const clean = s => String(s ?? '').replace(/\s+/g, ' ').trim();
 const firstLines = (text, n) => String(text ?? '').split('\n').map(clean).filter(Boolean).slice(0, n).join(' / ');
