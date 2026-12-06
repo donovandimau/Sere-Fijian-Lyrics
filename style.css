@@ -16,6 +16,11 @@ a{color:var(--blue)}:focus-visible{outline:3px solid var(--deep);outline-offset:
 .shared-music-header-actions nav a{display:inline-flex;align-items:center;min-height:44px;padding:.4rem .85rem;border-radius:999px;white-space:nowrap;text-decoration:none;color:var(--deep);font-size:.92rem;font-weight:500}
 .shared-music-header-actions nav a:hover{background:rgba(255,255,255,.7)}
 .shared-music-header-actions nav a[aria-current]{background:#fff;box-shadow:0 2px 10px rgba(11,58,91,.1)}
+/* Connect and Pulse alerts sit in the header nav (6 Dec 2026): nothing floats. */
+.shared-music-header-actions nav .nav-item{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;padding:.4rem .85rem;border:0;border-radius:999px;background:none;white-space:nowrap;color:var(--deep);font:inherit;font-size:.92rem;font-weight:500;cursor:pointer}
+.shared-music-header-actions nav .nav-item:hover{background:rgba(255,255,255,.7)}
+.shared-music-header-actions nav .nav-item:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+[data-dimau-pulse][data-alerts]::after{content:attr(data-alerts);display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#d93025;color:#fff;font:700 11px/18px system-ui,sans-serif}
 [data-shared-music-slot]{flex:0 0 48px}
 main{max-width:72rem;margin:auto;padding:0 1rem 2rem}
 .hero{position:relative;text-align:center;padding:3.5rem 1rem 2.5rem}
