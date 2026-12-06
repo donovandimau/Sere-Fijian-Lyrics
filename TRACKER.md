@@ -1,3 +1,7 @@
+## 2026-12-06 — Connect and Pulse alerts in the header nav
+
+Claude, Ops task 2274 (owner ask 6 Dec 2026, fleet sweep: "move all connect and pulse alert buttons into the app menu"). Sere has no menu, so both went into the existing header nav, styled like its links (44px tall). Home: "Connect" and "Pulse alerts"; Practise: "Connect" (it does not load Pulse). Connect script tags have `data-trigger-only="true"` (no round launcher), the Pulse tag `data-menu="true"` (no floating pill); the Pulse item shows a red count while alerts are live. style.css `?v=20261206-menu`. Test: tests/menu-connect-pulse.test.mjs.
+
 ## 2026-12-01 — Search by meaning ("Close in meaning")
 
 Claude, Ops task 1738 (Donovan: "set up embeddings for sere too"; same design as the museum, PR 994, and Lawa, PR 13). Under the word results the song library now shows **Close in meaning**: up to 8 songs whose title, labels or words are close to what was typed, even without the same words (e.g. "a sad goodbye song" → Isa Lei, "war dance" → Rara Ni Valu beside the Cibi word matches). Songs already in the word results are left out; filters still apply; any error just hides the section.
