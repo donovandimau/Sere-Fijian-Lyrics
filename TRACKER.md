@@ -1,3 +1,7 @@
+## 2026-12-08 — Shared Dimau Group footer
+
+Claude, Ops task 2410 (owner standard 8 Dec 2026: the same Dimau Group footer on every site). Home, Practise and Studio load `https://volau.dimau-fintech.com/dimau-consistency.js`, which draws the standard footer (36 px logo + "Dimau Group", centred, linking to dimau-fintech.com). The home-made 20 px endorsement spans ("Dimau Group" / "Part of Dimau") are gone; each footer keeps its Sere line as plain text. Practise and Studio do not load Pulse, so their tag has `data-no-pulse` (no floating pill). Test added to tests/menu-connect-pulse.test.mjs.
+
 ## 2026-12-06 — Connect and Pulse alerts in the header nav
 
 Claude, Ops task 2274 (owner ask 6 Dec 2026, fleet sweep: "move all connect and pulse alert buttons into the app menu"). Sere has no menu, so both went into the existing header nav, styled like its links (44px tall). Home: "Connect" and "Pulse alerts"; Practise: "Connect" (it does not load Pulse). Connect script tags have `data-trigger-only="true"` (no round launcher), the Pulse tag `data-menu="true"` (no floating pill); the Pulse item shows a red count while alerts are live. style.css `?v=20261206-menu`. Test: tests/menu-connect-pulse.test.mjs.
