@@ -101,4 +101,4 @@ Added TRACKER.md merge=union while preserving other Git attributes. Git attribut
 
 ## 12 December 2026 · Codex · Ops 2587 · Sere design review
 
-The songbook opens on Ciqomi Au by Cagi Ni Delaiyatova using its existing catalogue detail, with a wide search field and one disclosure for genre, language and occasion. Active filters are counted and can be cleared together. No lyrics or source records changed.
+The songbook opens on Ciqomi Au by Cagi Ni Delaiyatova using its existing catalogue detail, with a wide search field and one disclosure for genre, language and occasion. Active filters are counted and can be cleared together. No lyrics or source records changed. The clear control remains available after collapsing filters, and desktop spacing is scoped above phone widths.

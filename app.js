@@ -45,7 +45,8 @@ if(clearFilters)clearFilters.onclick=()=>{
   cataloguePage=0;
   buildFilters();
   render();
-  $("f-lang").focus();
+  const panel=clearFilters.previousElementSibling;
+  (panel.open ? $("f-lang") : panel.querySelector("summary")).focus();
 };
 function render(){const t=q.value.trim().toLowerCase();
  const active=[fG,fO,fL].filter(Boolean).length;
