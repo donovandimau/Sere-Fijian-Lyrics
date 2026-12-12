@@ -108,7 +108,8 @@ footer{text-align:center;padding:2rem 1rem;font-size:.85rem;color:var(--muted)}
 .record strong{display:block;font:italic clamp(2.5rem,5.6vw,4.9rem)/1.1 Georgia,serif!important;letter-spacing:-.035em}
 .record span{display:block;font:500 1.05rem/1.5 system-ui,sans-serif;margin-top:.3rem}
 .record:hover span{text-decoration:underline}
-.songbook .hero-photo{width:40%;max-width:360px;margin:0}
+.songbook .hero-photo{width:48%;max-width:500px;margin:0}
+.songbook{justify-content:flex-start;gap:clamp(18px,4vw,60px)}
 .songbook .hero-photo img{border-radius:2px;box-shadow:none}
 .hero:has(.record[hidden]) .hero-photo{display:none}
 .hero .search{max-width:none}
@@ -121,8 +122,8 @@ footer{text-align:center;padding:2rem 1rem;font-size:.85rem;color:var(--muted)}
 .hero #clear-filters{margin:.5rem 0;min-height:44px;padding:0 .75rem}
 .hero .stats{justify-content:flex-start;margin-top:.65rem;flex-wrap:wrap;gap:.35rem 1rem}
 @media(max-width:580px){
- .songbook{gap:.4rem}
- .songbook .hero-photo{width:32%;flex:none}
+ .songbook{display:grid;gap:14px}
+ .songbook .hero-photo{width:100%}
  .record span{font-size:.96rem}
  .hero .search input{padding-left:2.5rem}
  .hero .search svg{left:.7rem}
