@@ -22,9 +22,12 @@ test('a single mobile padding override follows desktop styling and the choir is 
   assert.equal(rules.length,2);
   assert.match(rules[0][1],/padding:1\.4rem 0 1rem/);
   assert.match(rules[1][1],/padding:2\.25rem \.25rem 1\.5rem/);
-  const start=css.lastIndexOf('@media (max-width:640px)',rules[1].index);
-  assert.ok(start>rules[0].index);
-  const scope=css.slice(start,rules[1].index);
-  assert.equal((scope.match(/\{/g)||[]).length-(scope.match(/\}/g)||[]).length,1);
+  const scope = css.slice(0,rules[1].index + 1).replace(/\/\*[\s\S]*?\*\//g,'');
+  const parents=[];
+  for (const match of scope.matchAll(/([^{}]*)[{}]/g)) {
+    if (match[0].endsWith('{')) parents.push(match[1].trim());
+    else parents.pop();
+  }
+  assert.deepEqual(parents,['@media (max-width:640px)']);
   assert.match(css,/\.songbook \.hero-photo\{flex:none;width:48%/);
 });
