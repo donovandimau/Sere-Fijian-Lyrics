@@ -97,3 +97,8 @@ Added TRACKER.md merge=union while preserving other Git attributes. Git attribut
 - 2026-12-02 — Claude — **Glass pop-ups** (Ops task 1809; Donovan: "apply glassmorphism to popup boxes", then "now add the glass pop-ups"). Shared Dimau glow kit updated (same bytes in every app): any pop-up box with a solid background (dialogs, modals, popovers, tooltips, menus, drawers, sheets, toasts, and the shared Dimau sign-in box) keeps its own colour but turns see-through over a blur of the page, with a light edge. Boxes already see-through and full-screen layers are left alone; `data-no-glass` opts out; reduced transparency turns it off. Page tags now ask for `?v=20261202` so the new files load. Checks: page/build tests (1 files):  pass, 0 fail (base: 0 fail).
 
 - 2026-12-06 — Claude — **Browser caching for scripts, styles and pictures** (Ops task 2170; Donovan: "optimise download times and site metadata"). `cloudflare/_headers`: `/*.js` and `/*.css` cached 1 hour, pictures and fonts 1 day, both refreshed in the background (stale-while-revalidate); each rule detaches `Cache-Control` first. The site has no service worker; pages are unchanged. Nothing else changed. Files: cloudflare/_headers TRACKER.md.
+
+
+## 12 December 2026 · Codex · Ops 2587 · Sere design review
+
+The songbook opens on Ciqomi Au by Cagi Ni Delaiyatova using its existing catalogue detail, with a wide search field and one disclosure for genre, language and occasion. Active filters are counted and can be cleared together. No lyrics or source records changed.

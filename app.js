@@ -29,7 +29,30 @@ dlg.addEventListener("click",e=>{if(e.target===dlg||e.target.closest(".dlg-close
 document.addEventListener("click",e=>{const c=e.target.closest("[data-song],[data-cat]");if(!c)return;
  if(c.dataset.song){const s=SONG_LIST.find(x=>x.id===c.dataset.song);s&&openView(songView(s),s.id)}else{const s=CAT.find(x=>x.id===c.dataset.cat);s&&openView(catView(s),s.id)}});
 function fromHash(){const id=decodeURIComponent(location.hash.slice(1));if(!id)return;const s=SONG_LIST.find(x=>x.id===id);if(s)return openView(songView(s));const c=CAT.find(x=>x.id===id);if(c)openView(catView(c))}
-function render(){const t=q.value.trim().toLowerCase();const r=SONG_LIST.filter(s=>pass(s)&&[s.title,s.artist,s.type,s.lyricsFijian,s.translationEnglish,catText(s)].join(" ").toLowerCase().includes(t));
+const feature=CAT.find(song=>song.id==="catalogue-1");
+const record=$("featured-song");
+if(feature&&record){
+  record.dataset.cat=feature.id;
+  const title=document.createElement("strong");
+  title.textContent=feature.title;
+  const artist=document.createElement("span");
+  artist.textContent=feature.artist+" →";
+  record.append(title,artist);
+}
+const clearFilters=$("clear-filters");
+if(clearFilters)clearFilters.onclick=()=>{
+  fG=fO=fL="";
+  cataloguePage=0;
+  buildFilters();
+  render();
+  $("f-lang").focus();
+};
+function render(){const t=q.value.trim().toLowerCase();
+ const active=[fG,fO,fL].filter(Boolean).length;
+ if(record)record.hidden=!feature||!!t||!!active;
+ if(clearFilters)clearFilters.hidden=!active;
+ if($("filter-count"))$("filter-count").textContent=active?" ("+active+")":"";
+ const r=SONG_LIST.filter(s=>pass(s)&&[s.title,s.artist,s.type,s.lyricsFijian,s.translationEnglish,catText(s)].join(" ").toLowerCase().includes(t));
 count.textContent=`${r.length} song${r.length==1?"":"s"}`;box.innerHTML=r.map(featureCard).join("")||'<p class="empty">No full-lyric songs match. Try the catalogue below.</p>';
 const catalogue=CAT.filter(s=>pass(s)&&[s.title,s.artist,s.genre,catText(s)].join(" ").toLowerCase().includes(t));
 const pages=Math.max(1,Math.ceil(catalogue.length/pageSize));cataloguePage=Math.max(0,Math.min(cataloguePage,pages-1));
