@@ -22,7 +22,48 @@ function songView(s){return `<div class="dlg-hero" style="--h:${hue(s.id)}"><spa
 function catView(s){const rec=(s.recordings||[])[0];return `<div class="dlg-hero" style="--h:${hue(s.id)}"><span class="art lg">${initials(s.title)}</span><div>${s.genre?`<span class="chip">${esc(String(s.genre).replace(/^unspecified \((.*)\)$/,"$1"))}</span>`:""}<h2 id="dlg-title">${esc(s.title)}</h2><p class="artist">${esc(s.artist)}</p>${s.year?`<p class="credit">${esc(s.year)}</p>`:""}</div></div>
 <div class="actions"><a class="btn primary" href="studio.html?song=${encodeURIComponent(s.id)}">Create a lyric video</a><a class="btn" href="practice.html?song=${encodeURIComponent(s.id)}">Practise this song</a>${link(s.fijianUrl||s.sourceUrl,"Read the lyrics")}${rec?link(rec.url,"Listen to a recording"):""}</div>
 <p class="note">Full lyrics for this song are held by ${esc(s.sourceName||"the source")}. Open them there, then add your recording in the studio to make a video.</p>`}
-function openView(html,hash){dlgBody.innerHTML=html;if(!dlg.open)dlg.showModal();dlg.querySelector(".dlg").scrollTop=0;if(hash)history.replaceState(null,"","#"+hash)}
+function lyricGuide(){
+  const pre=dlgBody.querySelector('.lyrics pre');
+  // Show where each song can go, including records without licensed text.
+  const paths=[
+    'M3 5H37V29H3Z M16 11L26 17L16 23Z',
+    'M4 26H10V19H16V13H22V8H28V3H35V30H4Z',
+    'M4 4H36V30H4Z M10 10H29 M10 16H25 M10 22H30',
+    'M5 18V15 M11 10V23 M17 4V29 M23 9V24 M29 13V20 M35 16V17'
+  ];
+  dlgBody.querySelectorAll('.actions a').forEach((link,i)=>{
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('viewBox','0 0 40 34');svg.setAttribute('aria-hidden','true');
+    svg.setAttribute('width','42');svg.setAttribute('height','34');
+    const line=document.createElementNS(svg.namespaceURI,'path');
+    line.setAttribute('stroke','currentColor');line.setAttribute('stroke-width','2');
+    line.setAttribute('fill','none');line.setAttribute('d',paths[link.textContent.includes('Listen')?3:Math.min(3,i)]);
+    svg.append(line);link.prepend(svg);
+  });
+  if(!pre)return;
+  const verses=pre.textContent.trim().split(/\n\s*\n/).filter(Boolean);
+  if(verses.length<2)return;
+  const nav=document.createElement('nav');
+  nav.className='verse-map';
+  nav.setAttribute('aria-label','Stanzas by line count');
+  const counts=verses.map(v=>v.split('\n').length),max=Math.max(...counts);
+  nav.innerHTML=counts.map((n,i)=>'<button type="button" aria-label="Stanza '+(i+1)+', '+n+' lines"><span style="height:'+Math.round(n*42/max)+'px"></span>'+(i+1)+'</button>').join('');
+  const label=document.createElement('p');
+  label.textContent='Choose a stanza · Taller bars have more lines';
+  dlgBody.querySelector('.actions').before(label,nav);
+  nav.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{
+    nav.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+    label.textContent='Stanza '+(i+1)+' · '+counts[i]+' lines';
+    let offset=0;
+    for(let k=0;k<=i;k++)offset=pre.textContent.indexOf(verses[k],offset)+(k===i?0:verses[k].length);
+    const range=document.createRange();
+    range.setStart(pre.firstChild,offset);
+    range.setEnd(pre.firstChild,offset+verses[i].length);
+    const box=dlg.querySelector('.dlg');
+    box.scrollTop+=range.getBoundingClientRect().top-box.getBoundingClientRect().top-55;
+  });
+}
+function openView(html,hash){dlgBody.innerHTML=html;lyricGuide();if(!dlg.open)dlg.showModal();dlg.querySelector(".dlg").scrollTop=0;if(hash)history.replaceState(null,"","#"+hash)}
 function closeView(){if(dlg.open)dlg.close()}
 dlg.addEventListener("close",()=>{if(location.hash)history.replaceState(null,"",location.pathname+location.search)});
 dlg.addEventListener("click",e=>{if(e.target===dlg||e.target.closest(".dlg-close"))closeView()});

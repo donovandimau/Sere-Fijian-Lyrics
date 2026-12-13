@@ -81,7 +81,7 @@ function keyButtons(){const box=$('keys');box.replaceChildren();for(const [k] of
 function paint(){
   keyButtons();
   $('capo-line').textContent=`Guitar: ${capoText(key,'guitar')}. Ukulele: ${capoText(key,'uke')}.`;
-  const sf=$('solfa');sf.replaceChildren();for(const n of solfaFor(key)){const b=el('button','pr-sol');b.type='button';b.append(el('b','',n.syllable),el('span','',n.name));b.setAttribute('aria-label',`${n.syllable}, ${n.name}`);b.onclick=()=>{tone(n.midi);light([n.midi]);};sf.append(b);}
+  const sf=$('solfa');sf.replaceChildren();for(const n of solfaFor(key)){const b=el('button','pr-sol');b.type='button';b.style.setProperty('--step',n.midi-solfaFor(key)[0].midi);b.append(el('b','',n.syllable),el('span','',n.name));b.setAttribute('aria-label',`${n.syllable}, ${n.name}`);b.onclick=()=>{tone(n.midi);light([n.midi]);};sf.append(b);}
   const ch=$('chords');ch.replaceChildren();for(const c of chordsFor(key)){const b=el('button','pr-chord');b.type='button';b.append(el('b','',c.name),el('span','',c.degree));b.setAttribute('aria-label',`${c.name}, chord ${c.degree}`);b.onclick=()=>{strum(c.midi,null,1.4);light(c.midi);};ch.append(b);}
   const lp=$('loop'),was=load('loop','0');lp.replaceChildren();LOOPS.forEach(([n],i)=>{const o=el('option','',n.replace(/V7|IV|vi|V|I/g,m=>chordsFor(key).find(c=>c.degree===m)?.name||m)+'  ('+n+')');o.value=String(i);lp.append(o);});lp.value=LOOPS[+was]?was:'0';
   shapes();

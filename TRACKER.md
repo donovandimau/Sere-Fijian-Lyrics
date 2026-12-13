@@ -106,3 +106,8 @@ The uncropped choir photograph leads the songbook on phones and desktop, followe
 12 December 2026 · Visual follow-up · Lead the songbook with the full choir photograph. Checked with 17 tests and three browser widths including clearing filters.
 
 - 2026-12-12 — Bot merges now start the PR checks (12 Dec 2026, Claude, Ops task 2626). `keep-prs-mergeable` pushes with GITHUB_TOKEN, and GitHub holds the pull_request runs that push starts, so checks never ran on the bot's merge commits. The bot now starts each check workflow carrying the `# keep-prs-mergeable: run-after-bot-merge` line (plus `workflow_dispatch`) on the branch, and posts its result on the PR as `<workflow> (after bot merge)`. Opted in: tests.yml. Same fix as myfiji PRs 285 and 288.
+
+
+## 13 December 2026 · Codex · Ops 2684 · Sere design review
+
+Song dialogs use the real line counts to jump between stanzas. Practice opens with a playable scale whose step heights come from the selected key. The studio’s output choices show a video frame or a text page. No recordings or lyrics added.
