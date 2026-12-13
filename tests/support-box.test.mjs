@@ -23,12 +23,12 @@ test('the home page mounts the box once, inside main and before the footer, with
 
 test('the real script stays hidden without data-show="on"',()=>{
   const r=runSupport(SRC,{link:LINK,name:'Sere'});
-  assert.equal(r.rendered,false);assert.equal(r.network,false);
+  assert.equal(r.rendered,false);assert.equal(r.network,false);assert.equal(r.unsafeHtml,false);
 });
 
 test('switched on, the real script draws the exact link and makes no network call',()=>{
   const r=runSupport(SRC,{link:LINK,show:'on',name:'Sere'});
-  assert.equal(r.rendered,true);assert.equal(r.href,LINK);assert.equal(r.network,false);
+  assert.equal(r.rendered,true);assert.equal(r.href,LINK);assert.equal(r.network,false);assert.equal(r.unsafeHtml,false);
 });
 
 test('the real script draws nothing for links that are not a bare Stripe Payment Link',()=>{
