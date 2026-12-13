@@ -18,7 +18,11 @@
   var link = tag.getAttribute('data-link') || '';
   var name = tag.getAttribute('data-name') || 'this calculator';
   var host = tag.getAttribute('data-host') || location.hostname;
-  if (!/^https:\/\/buy\.stripe\.com\//.test(link)) return;
+  /* Only a Stripe Payment Link: keep just its id and rebuild the address from a
+     fixed prefix, so nothing from the page can become a javascript: or other link. */
+  var m = /^https:\/\/buy\.stripe\.com\/([A-Za-z0-9_-]{6,64})$/.exec(link);
+  if (!m) return;
+  var linkId = m[1];
 
   function el(t, css, text) {
     var n = document.createElement(t);
@@ -67,7 +71,7 @@
         'padding:12px 22px;border-radius:10px;font-weight:700;font-size:15.5px;text-decoration:none;' +
         'background:var(--teal,var(--accent,#0f766e));color:var(--btn-primary-ink,#fff)',
         'Support with a one-off amount');
-      a.href = link;
+      a.href = 'https://buy.stripe.com/' + encodeURIComponent(linkId);
       a.rel = 'noopener';
       a.setAttribute('data-support-kind', 'once');
       sec.appendChild(a);
