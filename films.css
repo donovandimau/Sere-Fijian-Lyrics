@@ -1,0 +1,41 @@
+/* Sere · Films page (13 Dec 2026). Uses the site's sky-blue glass look (style.css tokens). */
+.fm{max-width:72rem}
+.fm-head{text-align:center;padding:2rem 0 .5rem}
+.fm-head h1{margin:0;font-size:clamp(2.2rem,6vw,3.4rem);line-height:1.05;letter-spacing:-.03em;color:var(--deep);font-weight:800}
+.fm-lede{max-width:38rem;margin:.9rem auto 1.4rem;color:var(--muted);font-size:1.02rem}
+.fm-search input:disabled{opacity:.7}
+.fm-count{margin:.8rem 0 0;color:var(--muted);font-size:.9rem;min-height:1.4em}
+.fm-bible{margin:.6rem 0 0}
+.fm-stage{position:sticky;top:calc(var(--fm-top,4.25rem) + .5rem);z-index:5;margin:1.25rem 0 .5rem;padding:.75rem;border-radius:20px;background:rgba(234,247,253,.92);border:1px solid var(--line);box-shadow:var(--shadow);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);scroll-margin-top:calc(var(--fm-top,4.25rem) + .75rem)}
+.fm-stage[hidden]{display:none}
+.fm-frame{display:block;width:100%;aspect-ratio:16/9;max-height:calc(100vh - var(--fm-top,4.25rem) - 7.5rem);border:0;border-radius:14px;background:#000}
+.fm-now{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin:.6rem .15rem 0}
+.fm-now-text{flex:1 1 14rem;margin:0;color:var(--muted);font-size:.92rem;overflow-wrap:anywhere}
+.fm-now-text strong{color:var(--deep);font-family:Manrope,system-ui,sans-serif}
+.fm-close{cursor:pointer;font:inherit;font-weight:600}
+.fm-more{display:inline-flex;align-items:center;min-height:44px;font-size:.9rem}
+.fm-group{margin-top:2rem}
+.fm-group[hidden]{display:none}
+.fm-note{margin:-.5rem 0 1rem}
+.fm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1rem}
+.fm-grid-lead{grid-template-columns:minmax(0,26rem)}
+.fm-card{display:flex;flex-direction:column;gap:.25rem;min-height:44px;padding:0 0 .8rem;border:1px solid var(--line);border-radius:18px;background:var(--glass);box-shadow:var(--shadow);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--ink);font:inherit;text-align:left;cursor:pointer;overflow:hidden;transition:transform .15s ease,box-shadow .15s ease}
+.fm-card:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(11,58,91,.18)}
+.fm-card[hidden]{display:none}
+.fm-card.fm-on{border-color:var(--blue);box-shadow:0 0 0 3px rgba(31,127,191,.55),var(--shadow)}
+.fm-pic{display:block;background:#0b1e2b;aspect-ratio:16/9}
+.fm-pic img{display:block;width:100%;height:100%;object-fit:contain}
+.fm-title{padding:.5rem .85rem 0;font-family:Manrope,system-ui,sans-serif;font-weight:700;font-size:1rem;line-height:1.3;color:var(--deep);overflow-wrap:anywhere}
+.fm-meta{padding:0 .85rem;font-size:.84rem;color:var(--muted)}
+.fm-empty{text-align:center;font-size:.95rem;margin:2rem 0}
+.fm-empty[hidden]{display:none}
+.fm-row{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem}
+.fm-row .btn{cursor:pointer;font:inherit;font-weight:600}
+@media (max-width:640px){
+  .fm-head{padding:1.4rem .25rem .25rem}
+  .fm-stage{padding:.5rem;border-radius:16px}
+  .fm-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+  .fm-grid-lead{grid-template-columns:minmax(0,1fr)}
+  .fm-title{font-size:.92rem;padding:.4rem .6rem 0}
+  .fm-meta{padding:0 .6rem;font-size:.78rem}
+}
