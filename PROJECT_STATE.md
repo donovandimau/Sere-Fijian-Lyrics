@@ -1,3 +1,7 @@
+## 13 December 2026 · Codex · Ops 2684 · Sere
+
+Song dialogs use the real line counts to jump between stanzas. Practice opens with a playable scale whose step heights come from the selected key. The studio’s output choices show a video frame or a text page. No recordings or lyrics added.
+
 ## 4 November 2026 — Public preview metadata
 
 Completed canonical and matching X preview details while retaining the original app-specific 1200 by 630 artwork and all page body bytes.
