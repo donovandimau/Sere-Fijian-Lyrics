@@ -20,7 +20,7 @@
 .pr-chords{display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem}
 .pr-chord{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:.4rem 0;line-height:1.2}
 .pr-chord b{font:800 1.15rem Manrope,system-ui,sans-serif}.pr-chord span{font-size:.75rem;color:var(--muted)}
-.pr-key:hover,.pr-chord:hover,.pr-sol:hover,.pr-shape:hover{background:var(--ice)}
+.pr-key:hover,.pr-chord:hover,.pr-shape:hover{background:var(--ice)}
 .pr-key[aria-pressed=true]:hover{background:var(--deep)}
 .pr-instr{display:flex;gap:.4rem;margin:1rem 0 .6rem}
 .pr-instr button{flex:1;font-weight:600}
@@ -50,7 +50,7 @@
   .pr-time{flex-direction:column;align-items:flex-start}
 }
 
-.pr-solfa {grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;align-items:end;border-bottom:2px solid var(--deep)}
+.pr-solfa {gap:3px;align-items:end;border-bottom:2px solid var(--deep)}
 .pr-sol {height:calc(55px + 5px * var(--step));border-radius:6px 6px 0 0;justify-content:flex-start;background:linear-gradient(#fff 43px,#b9e1e9 43px)}
 .pr-sol:focus-visible,.pr-sol:hover{outline:2px solid var(--deep)}
 @media(max-width:430px){.pr-sol b{font-size:.79rem}.pr-solfa{gap:2px}.pr-sol{min-width:0}.pr-sol:nth-child(even){background:linear-gradient(#fff 43px,#9ac6d6 43px)}}
