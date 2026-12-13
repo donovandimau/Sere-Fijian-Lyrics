@@ -1,5 +1,5 @@
 // Support box: a voluntary Stripe Payment Link, nothing unlocked (13 Dec 2026).
-// Hidden until the owner switches it on ("set it up but keep it all hidden, for now").
+// Switched on by the owner, 13 Dec 2026: "switch on the support box for the other apps too".
 // Owner rule "All apps free until 7 Nov 2027": this is a pay-what-you-like link, not a product.
 // The behavioural checks run the real dimau-support.js in node:vm (tests/support-harness.mjs).
 import test from 'node:test';
@@ -12,15 +12,14 @@ const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8').replace(/\r\
 const LINK='https://buy.stripe.com/cNi14nb6e3Lb2Ki5H87kc08';
 const SRC=read('dimau-support.js');
 
-test('the home page mounts the box once, inside main and before the footer, with the Sere link and no data-show',()=>{
+test('the home page mounts the box once, inside main and before the footer, with the Sere link, switched on',()=>{
   const html=read('index.html');
   assert.equal((html.match(/<div id="dimauSupport"><\/div>/g)||[]).length,1);
   const at=html.indexOf('<div id="dimauSupport"></div>');
   assert.ok(at<html.indexOf('</main>')&&at<html.indexOf('<footer>'));
   const tags=html.match(/<script[^>]*dimau-support\.js[^>]*>/g)||[];
   assert.equal(tags.length,1);
-  assert.equal(tags[0],'<script src="/dimau-support.js?v=20261213" data-link="'+LINK+'" data-name="Sere" defer>');
-  for(const f of ['index.html','practice.html','studio.html'])assert.doesNotMatch(read(f),/data-show="on"/,f);
+  assert.equal(tags[0],'<script src="/dimau-support.js?v=20261213" data-link="'+LINK+'" data-name="Sere" data-show="on" defer>');
 });
 
 test('the real script stays hidden without data-show="on"',()=>{
@@ -40,15 +39,19 @@ test('the real script draws nothing for links that are not a bare Stripe Payment
 });
 
 
-// Standard check: no page or component anywhere in the repo switches the box on.
-test('no page switches it on (recursive scan of .html/.htm/.tsx/.jsx/.astro/.njk)', () => {
-  const root = fileURLToPath(new URL('..', import.meta.url)), skip = new Set(['node_modules', '.git', 'dist', 'build', '.next']), hits = [];
+// Standard check (switched on 13 Dec 2026): every support script tag in the served pages has data-show="on" and this app's exact link.
+test('switched on: every support script tag in the served pages has data-show="on" and the Sere link', () => {
+  const root = fileURLToPath(new URL('..', import.meta.url)), skip = new Set(['node_modules', '.git', 'dist', 'build', '.next', 'tests']), tags = [];
   const walk = (dir) => { for (const e of readdirSync(dir, { withFileTypes: true })) {
     if (e.isDirectory()) { if (!skip.has(e.name)) walk(join(dir, e.name)); }
-    else if (/\.(html?|tsx|jsx|astro|njk)$/i.test(e.name) && /data-show\s*=\s*["']?on\b/i.test(readFileSync(join(dir, e.name), 'utf8'))) hits.push(relative(root, join(dir, e.name)));
+    else if (/\.(html?|tsx|jsx|astro|njk)$/i.test(e.name)) for (const t of readFileSync(join(dir, e.name), 'utf8').match(/<script[^>]*dimau-support\.js[^>]*>/g) || []) tags.push([relative(root, join(dir, e.name)), t]);
   } };
   walk(root);
-  assert.deepEqual(hits, []);
+  assert.ok(tags.length >= 1, 'at least one page carries the support script');
+  for (const [f, t] of tags) {
+    assert.match(t, /\sdata-show="on"[\s>]/, f);
+    assert.ok(t.includes('data-link="' + LINK + '"'), f);
+  }
 });
 
 test('static check: the script has no network or HTML-writing calls (alongside the harness)', () => {
