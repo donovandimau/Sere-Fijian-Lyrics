@@ -5,7 +5,7 @@
    No network call is made here: the box is drawn from the script tag's data.
 
    <div id="dimauSupport"></div>
-   <script src="/dimau-support.js" data-link="https://buy.stripe.com/..."
+   <script src="/dimau-support.js" data-link="https://buy.stripe.com/..." data-show="on"
      data-name="My Debt Calculator" data-host="mydebtcalculator.app" defer></script>
 
    Stripe sends the visitor back with ?support=1; the box then says thank you
@@ -15,6 +15,9 @@
   'use strict';
   var tag = document.currentScript;
   if (!tag) return;
+  /* Hidden until switched on (owner, 13 Dec 2026: "set it up but keep it all hidden, for now").
+     To show the box, add data-show="on" to the script tag. */
+  if (tag.getAttribute('data-show') !== 'on') return;
   var link = tag.getAttribute('data-link') || '';
   var name = tag.getAttribute('data-name') || 'this calculator';
   var host = tag.getAttribute('data-host') || location.hostname;

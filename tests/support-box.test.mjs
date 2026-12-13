@@ -25,3 +25,10 @@ test('script accepts only Stripe Payment Links, makes no network call, unlocks n
 test('it is not wired to the paid-products widget',()=>{
   assert.doesNotMatch(read('index.html'),/dimau-pay\.js|data-product=/);
 });
+
+/* Owner, 13 Dec 2026: "set it up but keep it all hidden, for now". */
+test('it is hidden: the tag has no data-show="on" and the script draws nothing without it',()=>{
+  const tag=read('index.html').match(/<script src="\/dimau-support\.js[^>]*>/)[0];
+  assert.doesNotMatch(tag,/data-show="on"/);
+  assert.match(read('dimau-support.js'),/if \(tag\.getAttribute\('data-show'\) !== 'on'\) return;/);
+});
