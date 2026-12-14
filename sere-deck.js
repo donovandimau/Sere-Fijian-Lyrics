@@ -4,12 +4,12 @@
    "Create a lyric video" (studio.html) and "Practise a song" (practice.html). */
 (function () {
   var items = [
-    { title: 'Fijian songbook', sub: 'Search songs by title, artist or lyrics', src: '/sere-discover-choir.webp',
-      alt: 'A church choir dressed in white sings together', href: '#q', track: 'home-deck-songbook' },
+    { title: 'Fijian songbook', sub: 'Search songs by title, artist or lyrics', src: '/sere-discover-songbook.webp',
+      alt: 'A woman looks up a hymn on her phone in a church hall', href: '#q', track: 'home-deck-songbook' },
     { title: 'Create a lyric video', sub: 'Turn your music into a lyric video', src: '/sere-discover-family-singing.webp',
-      alt: 'A family sings together in their living room at home', href: '/studio.html', track: 'home-deck-studio' },
+      alt: 'A family sings together on the porch of their village home', href: '/studio.html', track: 'home-deck-studio' },
     { title: 'Practise a song', sub: 'Starting note, guitar and ukulele chord shapes, and a click to keep time', src: '/sere-discover-ukulele.webp',
-      alt: 'A young man plays the ukulele on a veranda', href: '/practice.html', track: 'home-deck-practise' }
+      alt: 'A young man practises a song on the ukulele under a mango tree', href: '/practice.html', track: 'home-deck-practise' }
   ];
   function start() {
     var el = document.getElementById('sereDeck');
