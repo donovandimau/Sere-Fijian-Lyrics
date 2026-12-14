@@ -21,7 +21,9 @@
     catch(_){loading=null;markError(b);return null;}
     clearError(b);return player.open({opener});
   }
-  window.DimauSharedMusic=Object.freeze({open,pause(){player?.pause();}});
+  // 14 Dec 2026 (round 3): a host calling open() never gets an unhandled error: a player that fails to open is logged and open() gives null.
+  const safeOpen=opener=>open(opener).catch(err=>{console.error('Shared music:',err);return null;});
+  window.DimauSharedMusic=Object.freeze({open:safeOpen,pause(){player?.pause();}});
   // 14 Dec 2026: the badge says what it is: a "Fijian music" tooltip on music controls that have no title of their own (a host's own title, even one set later, is kept; after a failed load the button gets back the title it had), and the word "Music" beside it on wide screens (launcher.css).
   // Still music note drawn over the badge, so only the flag underneath turns while music plays.
   function note(){const ns='http://www.w3.org/2000/svg',s=document.createElementNS(ns,'svg');s.setAttribute('viewBox','0 0 44 44');s.setAttribute('aria-hidden','true');s.setAttribute('focusable','false');s.setAttribute('class','dsm-note');for(const [tag,a] of [['circle',{cx:22,cy:22,r:11.5,fill:'#fff'}],['path',{d:'M19.3 27V17.8l7.4-1.4v8.9',fill:'none',stroke:'#000080','stroke-width':1.5,'stroke-linecap':'round','stroke-linejoin':'round'}],['circle',{cx:17.3,cy:27,r:2,fill:'none',stroke:'#000080','stroke-width':1.5}],['circle',{cx:24.7,cy:25.7,r:2,fill:'none',stroke:'#000080','stroke-width':1.5}]]){const n=document.createElementNS(ns,tag);for(const k in a)n.setAttribute(k,a[k]);s.append(n);}return s;}
@@ -39,7 +41,7 @@
   }
   document.addEventListener('click',event=>{
     const b=event.target.closest?.(selector);if(!b||b.disabled||b.getAttribute('aria-disabled')==='true')return;
-    event.preventDefault();event.stopImmediatePropagation();open(b).catch(err=>console.error('Shared music:',err));
+    event.preventDefault();event.stopImmediatePropagation();safeOpen(b);
   },true);
   window.addEventListener('dimau-shared-music-state',event=>{playing=event.detail?.playing===true;state();});
   function start(){scan(document);if(document.readyState!=='complete')window.addEventListener('load',checkLabels,{once:true});new MutationObserver(records=>{for(const record of records)for(const node of record.addedNodes)scan(node);}).observe(document.documentElement,{childList:true,subtree:true});}
