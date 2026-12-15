@@ -163,7 +163,7 @@ const profiles = Object.fromEntries([
   profile('bulavata', 'Bulavata', 'Bula', 'bird', 'sky', 'Community companion', social),
   profile('villageos', 'Vanua OS', 'Viti', 'seed', 'forest', 'Village companion', [...social.slice(0, 2), business[0]]),
   profile('qele', 'Qele', 'Viti', 'seed', 'forest', 'Land workspace companion', business),
-  profile('donovandimau-fiji-agriculture', 'VanuaGrow', 'Bua', 'seed', 'forest', 'Growing companion', [
+  profile('vanua-grow', 'VanuaGrow', 'Bua', 'seed', 'forest', 'Growing companion', [
     topic('crop', 'Plan a growing task', 'Choose your crop and review the recorded season, plot and current observations. Keep dates and actual field notes with the task.', 'crop growing planting farm agriculture season plot'),
     topic('records', 'Review farm records', 'Check the date, units and source for crop, stock and sales records. Compare like periods and note any missing observations.', 'records stock sales harvest report'),
     business[2],
@@ -194,7 +194,6 @@ const profiles = Object.fromEntries([
   profile('fiji-digital', 'Fiji Digital', 'Bula', 'robot', 'sky', 'App companion', business),
   profile('fiji-guide', 'Fiji Apps Guide', 'Bula', 'bird', 'sky', 'Discovery companion', commerce),
   profile('dimau-rating-hub', 'Dimau Rating Hub', 'Prism', 'ray', 'indigo', 'Review companion', business),
-  profile('donovan-command-centre', 'Command Centre', 'Ops', 'robot', 'ocean', 'Workspace companion', business),
   profile('dimau-ops', 'Dimau Ops', 'Ops', 'robot', 'ocean', 'Operations companion', [
     topic('projects', 'Find project work', 'Open Projects and select the project card. Compare Live with its latest saved revision and use the exact linked repository and preview.', 'project projects card revision live preview'),
     topic('work', 'Review current work', 'Open Work to check task ownership and active leases. Review the current handover before continuing an existing task.', 'work task lease owner handover continue'),
