@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sere — Fijian song lyrics and lyric video studio</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=20261212-choir2"><link rel="stylesheet" href="/shared-music/launcher.css?v=20261214-music3">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sere — Fijian song lyrics and lyric video studio</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=20261215-appsrow"><link rel="stylesheet" href="/shared-music/launcher.css?v=20261214-music3">
 <meta property="og:title" content="Sere — Fijian songs, word for word">
 <meta property="og:description" content="Searchable Fijian song lyrics, each with its source — and a studio to make lyric videos from your own music.">
 <meta name="description" content="Searchable Fijian song lyrics, each with its source — and a studio to make lyric videos from your own music.">
@@ -25,19 +25,21 @@
 <style>.discover{margin:14px auto 0;min-width:0}.discover .dd-dots{margin-top:10px}</style>
 <script defer src="/dimau-deck.js?v=20261214-deck2c"></script>
 <script defer src="/sere-deck.js?v=20261214"></script>
+<script src="https://dimaugroup.com/apps-row.js" defer></script>
 </head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header class="topbar"><div class="topbar-in"><a class="brand" href="index.html" aria-label="Sere home"><span class="brand-mark" aria-hidden="true">♪</span><span class="brand-name">Sere</span></a><div class="shared-music-header-actions"><nav aria-label="Main"><a href="index.html" aria-current="page">Song library</a><a href="films.html">Films</a><a href="practice.html">Practise</a><a href="studio.html">Create a lyric video</a><a href="studio.html?output=lyrics">Transcribe lyrics</a><button type="button" class="nav-item" data-dimau-connect>Connect</button><button type="button" class="nav-item" data-dimau-pulse>Pulse alerts</button></nav><span data-shared-music-slot></span></div></div></header>
 <main id="main">
+<!-- 15 Dec 2026: all Dimau apps picture row first (owner: the all-apps row comes first), then this app's own Discover deck. -->
+<div data-dimau-apps-row data-current="sere"></div>
 <!-- 14 Dec 2026: Discover deck (dimau-deck.js), the first thing under the header. Photos are 1200x900 (ratio 900/1200), so nothing is cropped. -->
 <div class="discover" aria-label="Discover Sere" role="group"><div class="dd" data-dd-key="home" id="sereDeck"></div></div>
 <section class="hero">
 <div class="songbook">
-  <figure class="hero-photo"><img src="/sere-photo-20261202-1536.webp" srcset="/sere-photo-20261202-800.webp 800w, /sere-photo-20261202-1536.webp 1536w" sizes="(max-width:580px) 94vw, 500px" width="1536" height="768" alt="A village church choir in white sings together, light coming through the open louvre windows." decoding="async" fetchpriority="high"></figure>
-  <div>
+  <figure class="hero-photo"><img src="/sere-photo-20261202-1536.webp" srcset="/sere-photo-20261202-800.webp 800w, /sere-photo-20261202-1536.webp 1536w" sizes="(max-width:580px) 94vw, 500px" width="1536" height="768" alt="A village church choir in white sings together, light coming through the open louvre windows." decoding="async" fetchpriority="high"><figcaption class="hero-words">
     <h1>Fijian songbook</h1>
     <button class="record" id="featured-song" type="button" hidden></button>
-  </div>
+  </figcaption></figure>
 
 </div>
 <div class="search"><label for="q" class="vh">Search songs by title, artist or lyrics</label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" autocomplete="off" placeholder="Search songs, artists or lyrics"></div>

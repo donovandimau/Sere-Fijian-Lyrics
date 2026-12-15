@@ -1,3 +1,7 @@
+## 2026-12-15 — All-apps picture row first; words on the choir photo
+
+Claude, Ops task 3258 (owner 15 Dec 2026: "the first row of swipable cards should be all about what and how all my products help Fijians", "All text should be on images", "do the same on all my other app sites" -> "Yes, all 29"). Home now starts with the shared all-Dimau-apps picture row (`<div data-dimau-apps-row data-current="sere">` + `https://dimaugroup.com/apps-row.js`, generated in dimau-group; 31 photo cards starting at Sere's own, "Waiting for Reserve Bank authorisation" on the four money apps), directly above Sere's own Discover deck (kept). "Fijian songbook" and the featured song now sit on the choir photo (dark fade along the bottom, photo at its own 2:1 shape, object-fit contain); on phones the words sit on a dark panel right under the photo; while searching the photo hides and the title stays. No CSP on this site, so nothing to loosen. Test: tests/apps-row.test.mjs.
+
 ## 2026-12-08 — Shared Dimau Group footer
 
 Claude, Ops task 2410 (owner standard 8 Dec 2026: the same Dimau Group footer on every site). Home, Practise and Studio load `https://volau.dimau-fintech.com/dimau-consistency.js`, which draws the standard footer (36 px logo + "Dimau Group", centred, linking to dimau-fintech.com). The home-made 20 px endorsement spans ("Dimau Group" / "Part of Dimau") are gone; each footer keeps its Sere line as plain text. Practise and Studio do not load Pulse, so their tag has `data-no-pulse` (no floating pill). Test added to tests/menu-connect-pulse.test.mjs.
