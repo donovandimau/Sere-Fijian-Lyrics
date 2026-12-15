@@ -1,3 +1,7 @@
+## 2026-12-15 — Top pictures (Claude)
+
+- 2026-12-15 — Claude — **All-apps picture row removed** (owner: "I only want the apps own main swipable images at the top, not of all apps"). Only this app's own pictures stay at the top. Do not bring the row back.
+
 ## 2026-12-15 — All-apps picture row first; words on the choir photo
 
 Claude, Ops task 3258 (owner 15 Dec 2026: "the first row of swipable cards should be all about what and how all my products help Fijians", "All text should be on images", "do the same on all my other app sites" -> "Yes, all 29"). Home now starts with the shared all-Dimau-apps picture row (`<div data-dimau-apps-row data-current="sere">` + `https://dimaugroup.com/apps-row.js`, generated in dimau-group; 31 photo cards starting at Sere's own, "Waiting for Reserve Bank authorisation" on the four money apps), directly above Sere's own Discover deck (kept). "Fijian songbook" and the featured song now sit on the choir photo (dark fade along the bottom, photo at its own 2:1 shape, object-fit contain); on phones the words sit on a dark panel right under the photo; while searching the photo hides and the title stays. No CSP on this site, so nothing to loosen. Test: tests/apps-row.test.mjs.
