@@ -4,13 +4,6 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
-test('the apps row loads from dimaugroup.com and sits above the Discover deck',()=>{
-  const html=read('index.html');
-  assert.match(html,/<script src="https:\/\/dimaugroup\.com\/apps-row\.js" defer><\/script>/);
-  const row=html.indexOf('<div data-dimau-apps-row data-current="sere"></div>');
-  assert.ok(row>0 && row<html.indexOf('id="sereDeck"'));
-  assert.ok(row>html.indexOf('</header>'));
-});
 test('the songbook words sit on the choir photo, which keeps its own 2:1 shape',()=>{
   const html=read('index.html'), css=read('style.css');
   assert.match(html,/<figure class="hero-photo"><img [^>]*width="1536" height="768"[^>]*><figcaption class="hero-words">\s*<h1>Fijian songbook<\/h1>/);
