@@ -1,4 +1,4 @@
-/* Sere: Discover deck at the top of the home page (14 Dec 2026, Donovan's approved design, shared dimau-deck.js).
+/* Sere: Discover deck at the top of the home page (14 Dec 2026, the owner's approved design, shared dimau-deck.js).
    Real photos only, 1200x900 (ratio 900/1200, so nothing is cropped). No song words on any card.
    Each card opens a real part of Sere, in its own words: "Fijian songbook" (the song search, #q),
    "Create a lyric video" (studio.html) and "Practise a song" (practice.html). */

@@ -1,4 +1,4 @@
-/* Sere · Practise (Donovan, 19 Nov 2026: "Practice tools on Sere").
+/* Sere · Practise (the owner, 19 Nov 2026: "Practice tools on Sere").
    Honest practice tools: the main chords of a chosen key (not a song's own chords), guitar and
    ukulele shapes with a capo guide, a keyboard, sol-fa, the starting note and a click/chord loop.
    Sound is made in the browser (Web Audio); nothing is downloaded or stored except the reader's
