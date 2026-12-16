@@ -11,6 +11,9 @@ import {runSupport} from './support-harness.mjs';
 const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8').replace(/\r\n/g,'\n');
 const LINK='https://buy.stripe.com/cNi14nb6e3Lb2Ki5H87kc08';
 const SRC=read('dimau-support.js');
+// Owner, 16 Dec 2026: Viti Market wording style, "Bula" first and "Vinaka" last.
+const TEXT='Bula! Sere is free to watch, for family, choir and church. If it has helped you, you can chip in to help us keep improving it. Entirely optional. Vinaka!';
+const THANKS='Bula! If you have just chipped in, it helps us keep improving Sere. Vinaka!';
 
 test('the home page mounts the box once, inside main and before the footer, with the Sere link, switched on',()=>{
   const html=read('index.html');
@@ -19,7 +22,7 @@ test('the home page mounts the box once, inside main and before the footer, with
   assert.ok(at<html.indexOf('</main>')&&at<html.indexOf('<footer>'));
   const tags=html.match(/<script[^>]*dimau-support\.js[^>]*>/g)||[];
   assert.equal(tags.length,1);
-  assert.equal(tags[0],'<script src="/dimau-support.js?v=20261213" data-link="'+LINK+'" data-name="Sere" data-show="on" defer>');
+  assert.equal(tags[0],'<script src="/dimau-support.js?v=20261216-bula" data-link="'+LINK+'" data-name="Sere" data-show="on" data-text="'+TEXT+'" data-thanks="'+THANKS+'" defer>');
 });
 
 test('the real script stays hidden without data-show="on"',()=>{
@@ -65,4 +68,16 @@ test('?support=1: thank-you only when switched on; nothing drawn while hidden', 
   assert.equal(on.unsafeHtml, false);
   assert.equal(runSupport(read('dimau-support.js'), { link: LINK, show: 'on', name: 'Sere' }).thanks, false);
   assert.equal(runSupport(read('dimau-support.js'), { link: LINK, name: 'Sere', search: '?support=1' }).rendered, false);
+});
+
+test('"Bula ... Vinaka" wording (16 Dec 2026): the real script draws data-text and data-thanks, and the old wording without them', () => {
+  const r = runSupport(SRC, { link: LINK, show: 'on', name: 'Sere', text: TEXT, thanks: THANKS });
+  assert.equal(r.rendered, true); assert.equal(r.href, LINK);
+  assert.ok(r.text.includes(TEXT)); assert.doesNotMatch(r.text, /nothing locked away/);
+  assert.match(r.text, /not a charity donation/);
+  assert.equal(r.network, false); assert.equal(r.unsafeHtml, false);
+  const t = runSupport(SRC, { link: LINK, show: 'on', name: 'Sere', text: TEXT, thanks: THANKS, search: '?support=1' });
+  assert.equal(t.thanks, true); assert.ok(t.text.includes(THANKS));
+  assert.match(runSupport(SRC, { link: LINK, show: 'on', name: 'Sere' }).text, /Sere is free, with nothing locked away/);
+  assert.match(TEXT, /^Bula! .* Vinaka!$/); assert.match(THANKS, /^Bula! .* Vinaka!$/);
 });
