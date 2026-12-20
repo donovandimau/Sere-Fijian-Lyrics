@@ -1,8 +1,11 @@
 # Security headers (CSP) and cache rules for this site on Cloudflare. Edit here.
 # Moved from vercel.json on 22 Nov 2026 (Vercel is retired). Syntax: https://developers.cloudflare.com/workers/static-assets/headers/
+# Clickjacking guard (20 Dec 2026 security audit): only this site and the Ops Room preview may frame its pages.
+# tests/security-headers.test.mjs checks the headers each page really gets (rules apply sorted by path text).
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
+  Content-Security-Policy: frame-ancestors 'self' https://ops.dimau-fintech.com
 # Browser caching (speed sweep 6 Dec 2026): scripts/styles 1 hour, pictures/fonts 1 day,
 # both refreshed in the background. Service workers stay no-cache (their rules sort later).
 /*.js
