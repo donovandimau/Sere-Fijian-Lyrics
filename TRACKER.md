@@ -1,3 +1,10 @@
+## 2026-12-20 — Home page goes full width, looks only (Claude)
+
+Ops task 3513 (owner: the sites "look like an amateur built this"; same recipe as the batch 1 front pages). New `sere-front.css`, loaded only by index.html after style.css and scoped to `body.sere-home`, so Films, Practise and the studio do not change.
+- Full width with one gutter (`--g`), so every section shares the same edges; bigger Discover deck (still first, `dimau-deck.js` untouched, sized via `--w`); the choir photo is larger and whole (2:1, no crop) with the search, filters and counts beside it on screens 900px and wider; larger section headings with a rule under them; card grids fill the row; support box on the same edges. Page scaled with `zoom` 1.2 at 1800px+ and 1.45 at 2300px+.
+- No words, pictures, links, buttons or order changed. No song words added.
+- **Checks.** `node --test tests/*.test.mjs` 31 pass; Chrome at 375, 1440 and 2555px with no sideways scroll or page errors; deck swipes; search hides the photo and fills the width as before.
+
 ## 2026-12-15 — Discover deck v3.0: Google Arts & Culture smooth physics (Antigravity)
 
 - Updated shared `dimau-deck.js` to byte-identical v3.0 (blob `0ecbda0`): 60/120fps critically-damped spring swipe engine, GPU-only rendering (zero `filter: brightness()` repaints), Google Arts & Culture scale curve and `#202124` depth veil, 5-card symmetric fan, desktop hover-to-front and 1s active zoom.
