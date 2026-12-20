@@ -1,0 +1,51 @@
+/* Sere home look, 20 Dec 2026 (owner: the sites "look like an amateur built this"; looks only, every word,
+   picture, link and button kept). Full width with one gutter (--g) so every section shares the same left and
+   right edge, a bigger Discover deck (still first), the choir photo shown whole and larger beside the search,
+   larger headings, and the page scaled up on very wide screens instead of sitting in a narrow column.
+   Loaded only by index.html, after style.css, and scoped to body.sere-home, so Films, Practise and the
+   studio do not change. The shared dimau-deck.js is untouched; the deck is sized here through its --w. */
+body.sere-home{--g:clamp(16px,4vw,72px)}
+body.sere-home .topbar-in{max-width:none;padding-left:var(--g);padding-right:var(--g)}
+body.sere-home main{max-width:none;padding:0 var(--g) clamp(28px,3vw,56px)}
+
+/* Discover deck: first under the header, larger cards */
+body.sere-home .discover{margin:clamp(14px,1.6vw,30px) 0 0}
+body.sere-home .discover .dd{--w:min(440px,74vw)}
+@media (min-width:900px){body.sere-home .discover .dd{--w:min(520px,34vw)}}
+
+/* Songbook: the whole choir photo, big, with the search beside it on wider screens */
+body.sere-home .hero{padding:clamp(18px,2.4vw,44px) 0 clamp(8px,1vw,18px)}
+body.sere-home .songbook .hero-photo{width:100%;max-width:none;border-radius:clamp(14px,1.4vw,26px)}
+body.sere-home .hero-photo img{aspect-ratio:2/1}
+body.sere-home .hero-words h1{font-size:clamp(1.3rem,1.8vw,2.1rem)}
+body.sere-home .hero .search input{font-size:1.05rem;min-height:52px}
+body.sere-home .collection summary{min-height:44px;display:flex;align-items:center;gap:.4rem;font-size:1rem}
+body.sere-home .hero .stats{font-size:.95rem}
+@media (min-width:900px){
+  body.sere-home .hero{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);column-gap:clamp(24px,3vw,64px);align-items:start}
+  body.sere-home .hero>.songbook{grid-column:1;grid-row:1/span 6}
+  body.sere-home .hero>:not(.songbook){grid-column:2}
+  body.sere-home .hero>:not(.songbook){margin-left:0;margin-right:0;width:100%;max-width:none;box-sizing:border-box}
+  body.sere-home .hero>.search{margin-top:calc(1rem + 3px)}
+  body.sere-home .hero:has(.record[hidden]){display:block}
+}
+
+/* Section headings and grids: stronger hierarchy, same edges */
+body.sere-home .block{margin-top:clamp(28px,3.4vw,64px)}
+body.sere-home .block-head{border-bottom:2px solid var(--deep);padding-bottom:.5rem;margin-bottom:clamp(14px,1.4vw,24px)}
+body.sere-home .block-head h2{font-size:clamp(1.6rem,2.6vw,2.6rem);line-height:1.1}
+body.sere-home .block-head p{font-size:.95rem}
+body.sere-home .block .note{font-size:1rem;max-width:70ch;line-height:1.6;margin:0 0 clamp(14px,1.4vw,24px)}
+body.sere-home .cat-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+body.sere-home .feature-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+body.sere-home .grid .card .line,body.sere-home .grid .card p{font-size:.95rem}
+body.sere-home .vig-mount{margin-top:clamp(28px,3.4vw,64px)}
+body.sere-home .catalogue-pages button{min-height:44px;min-width:44px}
+
+/* Support box: same edges as the sections, left aligned */
+body.sere-home #dimauSupport .dimau-support{max-width:none!important;margin:clamp(28px,3.4vw,64px) 0 0!important;padding:clamp(20px,2.2vw,40px)!important}
+body.sere-home #dimauSupport .dimau-support>p{max-width:70ch}
+
+/* Very wide screens: scale the page up so it fills the screen */
+@media (min-width:1800px){body.sere-home main>*,body.sere-home .topbar-in>*{zoom:1.2}}
+@media (min-width:2300px){body.sere-home main>*,body.sere-home .topbar-in>*{zoom:1.45}}
