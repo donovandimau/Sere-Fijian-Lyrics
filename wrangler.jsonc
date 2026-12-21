@@ -13,7 +13,10 @@
   "main": "worker/index.js",
   "compatibility_date": "2026-11-01",
   "ai": { "binding": "AI" },
-  // Ops Room live check: writes dist/ops-build.json after the site build.\n  "build": { "command": "node scripts/ops-build-marker.mjs dist donovandimau/Sere-Fijian-Lyrics" },
+  // 30 new searches a minute per caller (worker/limit.mjs; red team, 20 Dec 2026).
+  "ratelimits": [{ "name": "MEANING_LIMIT", "namespace_id": "20261222", "simple": { "limit": 30, "period": 60 } }],
+  // Ops Room live check: writes dist/ops-build.json after the site build.
+  "build": { "command": "node scripts/ops-build-marker.mjs dist donovandimau/Sere-Fijian-Lyrics" },
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",

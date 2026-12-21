@@ -10,6 +10,7 @@
  */
 import vectors from './meaning/vectors.bin';
 import meta from './meaning/meta.json';
+import { meaningAllowed } from './limit.mjs';
 import { ANSWER_VERSION, MAX_QUESTION, MIN_SCORE, MODEL_CLOUD, normaliseQuestion, prepare, queryText, rank } from './semantic.js';
 
 const rows = new Int8Array(vectors);
@@ -35,6 +36,7 @@ export default {
     const cache = caches.default;
     const hit = await cache.match(cacheKey);
     if (hit) return hit;
+    if (!(await meaningAllowed(request, env))) return reply({ error: 'too_many_requests' }, 429, { 'Retry-After': '60', 'Cache-Control': 'no-store' });
 
     let vector;
     try {
