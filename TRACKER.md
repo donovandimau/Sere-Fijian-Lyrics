@@ -1,3 +1,6 @@
+## 2026-12-22 - Codex - Browser icon (Ops 3852)
+- Added /favicon.ico from the existing icon-192.png after Chrome returned 404 at desktop and phone widths.
+
 ## 2026-12-22 - Claude - Top deck: the big size
 - Shared `dimau-deck.js` v3.2 from the master (dimau-platform-standard). The front photo fills most of the first screen on phones and computers, and its title grows with it. Swiping, tapping a photo and everything below are unchanged. Cache tag `?v=20261222-deck32`.
 
