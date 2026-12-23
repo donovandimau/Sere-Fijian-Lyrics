@@ -23,6 +23,9 @@
 /*.jpeg
   ! Cache-Control
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/*.ico
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 /*.png
   ! Cache-Control
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
