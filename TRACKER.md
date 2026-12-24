@@ -2,6 +2,12 @@
 - Added /favicon.ico from the existing icon-192.png after Chrome returned 404 at desktop and phone widths.
 - Red team (Claude, 23 Dec): cached for a day like the other pictures; `tests/favicon.test.mjs` checks the file and the published copy.
 
+## 2026-12-24 - Claude - Home page holds still while it loads (Ops 4138)
+- Owner: "fix the jumps on the other apps too". The page jumped as it loaded: the photo deck, its dots and Volau's guide were added above the songbook after the first paint, the header changed height (music badge 48px to 44px, and a new row for the app switcher on phones), and the choir photo and featured song only appeared when `app.js` ran. Layout shift on the live site before: 0.38 at 390x844, 0.77 at 1440x900.
+- New `sere-still.css` (in the head, home page only) holds the room: the empty deck takes the height `dimau-deck.js` will give it (the same sum in CSS), with room under it for the dots and the guide (the guide's height measured at each width where its words wrap differently: MEASURE AGAIN if the guide changes). New `sere-still.js` lets the room go once the page has loaded if the deck or guide cannot come; the stylesheet lets go by itself after 20 seconds; with scripts off the block is left out.
+- `style.css` and `app.js`: the songbook is laid out as it will be until `app.js` has decided (`data-ready` on the featured song button), so the photo no longer pops in. Cache tags `style.css?v=20261224-still`, `app.js?v=20261224-still`. No words, pictures, links or song words changed.
+- `tests/still.test.mjs` runs the deck script's own `sizeDeck` against the CSS sum at 216 window sizes, and checks 32 heights measured in Chrome.
+
 ## 2026-12-22 - Claude - Top deck: the big size
 - Shared `dimau-deck.js` v3.2 from the master (dimau-platform-standard). The front photo fills most of the first screen on phones and computers, and its title grows with it. Swiping, tapping a photo and everything below are unchanged. Cache tag `?v=20261222-deck32`.
 
