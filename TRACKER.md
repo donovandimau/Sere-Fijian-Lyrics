@@ -1,3 +1,5 @@
+## 2026-12-23 - Claude - Top deck: arrow keys keep working
+- Owner: "red team this, and fix it". After one arrow key the shared deck dropped keyboard focus, so only one more card could be reached. Focus now follows the front card. Shared `dimau-deck.js` v3.3 from the master (dimau-platform-standard), tag `?v=20261223-deck33`.
 ## 2026-12-22 - Codex - Browser icon (Ops 3852)
 - Added /favicon.ico from the existing icon-192.png after Chrome returned 404 at desktop and phone widths.
 - Red team (Claude, 23 Dec): cached for a day like the other pictures; `tests/favicon.test.mjs` checks the file and the published copy.
