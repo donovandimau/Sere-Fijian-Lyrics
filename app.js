@@ -80,6 +80,8 @@ if(feature&&record){
   artist.textContent=feature.artist+" →";
   record.append(title,artist);
 }
+// The page lays the songbook out as it will be until this says the featured song is decided (sere-still.css).
+if(record)record.dataset.ready="1";
 const clearFilters=$("clear-filters");
 if(clearFilters)clearFilters.onclick=()=>{
   fG=fO=fL="";
