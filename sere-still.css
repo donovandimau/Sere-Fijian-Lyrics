@@ -1,0 +1,62 @@
+/* Sere home: nothing moves while the page loads (24 Dec 2026, owner: "fix the jumps on the other apps too").
+   Loaded only by index.html, in the head, after sere-front.css. It adds nothing to the page: it only keeps
+   room for things that are drawn after the first paint, so what is below them starts where it will end up.
+   tests/still.test.mjs keeps these rules in step with dimau-deck.js, style.css, sere-front.css and app.js. */
+
+/* 1. Header. Volau's shared script sets the music badge's place to 44px high once it runs (launcher.css
+      starts it at 48px), and the app switcher has no size until its script arrives: on phones that added
+      a whole row to the header. Both start at their final size here. */
+body.sere-home .topbar [data-shared-music-slot]{min-height:44px;height:44px}
+body.sere-home .topbar>dimau-app-switcher:not(:defined){display:block;flex:none;width:44px;height:44px}
+
+/* 2. Photo deck. Before dimau-deck.js runs the deck is empty, so it takes the height that script will give
+      it (sizeDeck in dimau-deck.js, the same sum written in CSS):
+        above = the deck's top on the page (header + this block's top margin), kept between 64 and 280
+        tall  = (window height - above - 80) * 4/3
+        width = the smallest of: tall (at least 320, or 240 on phones), 62% of the window width (80% under
+                900px, 84% on phones), 76% of this block's width (90% under 900px)
+        height = 3/4 of that width + 16px
+      --sz is this block's zoom on very wide screens (sere-front.css), --sh the header's height. */
+body.sere-home .discover{
+  --sz:1;--sh:61px;--svh:100vh;--smin:320px;--svw:62vw;--scol:.76;--sdots:18px;--sguide:476.1px;
+  --sabove:clamp(64px,calc(var(--sh) + clamp(14px,1.6vw,30px) * var(--sz)),280px);
+  --stall:calc((var(--svh) - var(--sabove) - 80px) * 4 / 3);
+  --sw:calc(min(max(var(--smin),var(--stall)),var(--svw),(100vw - 2 * clamp(16px,4vw,72px)) * var(--scol)) / var(--sz))
+}
+@supports (height:100svh){body.sere-home .discover{--svh:100svh}}
+@media (max-width:900px){body.sere-home .discover{--sh:105px}}
+@media (max-width:899px){body.sere-home .discover{--svw:80vw;--scol:.9}}
+@media (max-width:640px){body.sere-home .discover{--sh:153px;--smin:240px;--svw:84vw}}
+@media (min-width:1800px){body.sere-home .discover{--sz:1.2;--sh:69.8px}}
+@media (min-width:2300px){body.sere-home .discover{--sz:1.45;--sh:80.8px}}
+body.sere-home .discover .dd:empty{height:calc(var(--sw) * .75 + 16px);margin-bottom:var(--sdots);animation:sere-let-go 0s linear 20s forwards}
+
+/* 3. Under the deck: its row of dots (8px + 10px above, kept as the empty deck's bottom margin in the rule
+      above, so the guide's room starts where the guide will) and Volau's guide until it is there. --sguide is the guide's height plus its 6px top margin, measured on the live page on
+      24 Dec 2026 at each width where its words wrap differently; the 14px is its bottom margin.
+      MEASURE AGAIN if the guide's wording or layout changes. If the guide needs less than this, Volau keeps
+      the held room on first showing; if it needs more, it grows. */
+@media (max-width:589px){body.sere-home .discover{--sguide:528.1px}}
+@media (max-width:440px){body.sere-home .discover{--sguide:526.8px}}
+@media (max-width:395px){body.sere-home .discover{--sguide:557.4px}}
+@media (max-width:323px){body.sere-home .discover{--sguide:609.4px}}
+@media (max-width:307px){body.sere-home .discover{--sguide:631px}}
+@media (min-width:1800px){body.sere-home .discover{--sguide:475.5px}}
+@media (min-width:2300px){body.sere-home .discover{--sguide:475.1px}}
+html:not(.sere-no-guide) body.sere-home .discover:not(:has([data-dimau-topic-panel]))::after{content:"";display:block;height:var(--sguide);margin-bottom:14px;animation:sere-let-go 0s linear 20s forwards}
+
+/* 4. Letting go. If the deck or the guide cannot come (offline, blocked, an outage), sere-still.js lets
+      their room go once the page has loaded. If that script cannot run either, the room lets go by itself
+      after 20 seconds. With scripts switched off the deck's block is left out from the start (a noscript
+      rule in index.html). Nothing held here is !important, so the real thing always wins. */
+@keyframes sere-let-go{to{height:0;margin-bottom:0}}
+html.sere-no-deck body.sere-home .discover{--sdots:0px}
+html.sere-no-deck body.sere-home .discover .dd:empty{height:0;animation:none}
+
+/* 5. Songbook. The choir photo and the featured song used to appear only when app.js ran, and from 900px
+      the search moved beside the photo at that moment. Until app.js has decided (data-ready on the song
+      button), the songbook is laid out as it will be, with room for the song's two lines: its title
+      (style.css: clamp(1.7rem,3.4vw,2.7rem), line height 1.1) and its artist line with the gaps around them. */
+@media (min-width:900px){body.sere-home .hero:has(.record[hidden]:not([data-ready])){display:grid}}
+body.sere-home .hero-words:has(.record[hidden]:not([data-ready]))::after{content:"";display:block;height:calc(1.1 * clamp(1.7rem,3.4vw,2.7rem) + 2.16rem)}
+@media (max-width:580px){body.sere-home .hero-words:has(.record[hidden]:not([data-ready]))::after{height:calc(1.1 * clamp(1.7rem,3.4vw,2.7rem) + 2.1rem)}}
