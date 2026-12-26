@@ -1,3 +1,6 @@
+## 2026-12-26 - Claude - Easier to find on Google
+- Owner approved. The front page now tells search engines the app's name, what it does and who runs it (a small block in the page head). Nothing on the screen changed.
+
 ## 2026-12-22 - Codex - Browser icon (Ops 3852)
 - Added /favicon.ico from the existing icon-192.png after Chrome returned 404 at desktop and phone widths.
 - Red team (Claude, 23 Dec): cached for a day like the other pictures; `tests/favicon.test.mjs` checks the file and the published copy.
