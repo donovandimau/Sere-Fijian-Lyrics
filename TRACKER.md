@@ -1,5 +1,7 @@
 ## 2026-12-26 - Claude - Easier to find on Google
 - Owner approved. The front page now tells search engines the app's name, what it does and who runs it (a small block in the page head). Nothing on the screen changed.
+- Films, Practise and the studio gave search engines an address ending in `.html`, which only forwards. They now give the address that opens, the same one as in `sitemap.xml`.
+- `tests/search-details.test.mjs` keeps the block, the page heads and the sitemap in step.
 
 ## 2026-12-22 - Codex - Browser icon (Ops 3852)
 - Added /favicon.ico from the existing icon-192.png after Chrome returned 404 at desktop and phone widths.
