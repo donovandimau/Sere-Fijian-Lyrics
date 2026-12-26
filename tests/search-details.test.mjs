@@ -23,7 +23,8 @@ test('the front page has one block for search engines, and it says what the page
   assert.deepEqual([site.description], meta(html, 'description'));
   assert.deepEqual([site.image], meta(html, 'og:image'));
   assert.equal(site.publisher['@id'], owner['@id']);
-  assert.ok(owner.name && owner.url.startsWith('https://'));
+  // The company is the one the foot of the page names, not a trading name.
+  assert.deepEqual([owner.name, owner.legalName, owner.url], ['Dimau Group', 'Dimau Group Pte Limited', 'https://dimaugroup.com/']);
 });
 
 test('each page gives the address that opens, not one that forwards, and the sitemap lists the same', () => {

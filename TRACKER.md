@@ -1,5 +1,6 @@
 ## 2026-12-26 - Claude - Easier to find on Google
 - Owner approved. The front page now tells search engines the app's name, what it does and who runs it (a small block in the page head). Nothing on the screen changed.
+- The block names the company as Dimau Group (Dimau Group Pte Limited, dimaugroup.com), the same as the foot of the page. It first said Dimau Fintech. A test holds it there.
 - Films, Practise and the studio gave search engines an address ending in `.html`, which only forwards. They now give the address that opens, the same one as in `sitemap.xml`.
 - `tests/search-details.test.mjs` keeps the block, the page heads and the sitemap in step.
 
