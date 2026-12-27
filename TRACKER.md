@@ -1,3 +1,6 @@
+## 2026-12-27 - Claude - No code runs from public library sites
+Owner approved on 27 Dec 2026 (Dimau Bati follow-up). `cdn.jsdelivr.net` is off the list in `cloudflare/_headers`. The speech listener in `transcribe-worker.js` is ours now. It comes from Volau's shared copy (`volau.dimau-fintech.com/shared-code/`, made by `scripts/build-shared-code.mjs` in the volau repo). The speech model itself (data, not code) still comes from Hugging Face. To add an outside library, keep an exact version on a Dimau site; do not add a public library site back to the list. Tried in a real browser at 1440 and 390 wide with the new rules on: nothing refused.
+
 ## 2026-12-27 - Claude - Only named places may run code on the page
 Owner approved on 27 Dec 2026, after the Dimau Bati check. The page rules in `cloudflare/_headers` now list where scripts may come from; the browser refuses any other. Who may frame the page is unchanged. Tried on the live site at 390 and 1440 wide before merging: nothing refused. **A script from a new address must be added to that list or it will not run.**
 

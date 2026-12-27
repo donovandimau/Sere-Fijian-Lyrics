@@ -1,6 +1,7 @@
 // Transformers.js is Apache-2.0; the Whisper model is MIT licensed.
 // Public code/model downloads are the only network activity. Audio stays here.
-const LIBRARY_URL = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1";
+// Our own copy, made by the volau repo (scripts/build-shared-code.mjs), never a public library site.
+const LIBRARY = "https://volau.dimau-fintech.com/shared-code/transformers-3.8.1/";
 const MODEL = "Xenova/whisper-tiny";
 const SAMPLE_RATE = 16000;
 let pipelinePromise = null;
@@ -18,7 +19,8 @@ function progress(value, force = false) {
 async function loadTranscriber() {
   if (!pipelinePromise) {
     pipelinePromise = (async () => {
-      const { pipeline, env } = await import(LIBRARY_URL);
+      const { pipeline, env } = await import(LIBRARY + "transformers.min.js");
+      env.backends.onnx.wasm.wasmPaths = LIBRARY;
       env.allowLocalModels = false;
       env.useBrowserCache = true;
       // A single WASM thread works without cross-origin isolation headers.
