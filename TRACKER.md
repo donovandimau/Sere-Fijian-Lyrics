@@ -1,3 +1,11 @@
+## 2026-12-27 - Claude - Sere opens when addresses outside it do not answer
+- One bar of signal: an address is neither answered nor refused. Google's letters (a style file) stood in the way of everything, so Sere stayed empty for as long as it took. After 3 seconds the page now goes on in the device's own letters, and Google's are put in when they come.
+- Scripts from other addresses held back our own when written with `defer` before them, as those run in order. They are `async` now, or stand after every script of ours. **Keep it so for any new one**; `tests/weak-signal.test.mjs` fails otherwise.
+- On the front page the drawn guide starts with our own scripts, not at DOMContentLoaded: that also waits for the visit counter Cloudflare adds to the live page. If Volau's guide does not come, its room goes after 8 seconds once nothing arrives any more (`sere-still.js`).
+- All four pages. Tried in Chrome with every outside address silent, at 320, 390 and 1440: drawn after about 3 seconds; before, still empty after 9. With signal the pages look the same as before.
+- Sere keeps no copy on the phone, so when Sere's own address does not answer it still cannot open.
+- **iPhones (same day, after the Red Team):** Safari's engine draws nothing while any style file for the screen is on its way, also one put in later. So the copy put back after 3 seconds goes in as a style file for print, and is switched to the screen once it has come. Tried in Safari's engine (WebKitGTK 2.52) and Chrome with every outside address silent, and with Google's letters 5 seconds late: drawn after about 3 seconds, and the letters still come. Not tried on a real iPhone. Keep `media='print'` in `fontWait`; the test fails without it.
+
 ## 2026-12-27 - Claude - No code runs from public library sites
 Owner approved on 27 Dec 2026 (Dimau Bati follow-up). `cdn.jsdelivr.net` is off the list in `cloudflare/_headers`. The speech listener in `transcribe-worker.js` is ours now. It comes from Volau's shared copy (`volau.dimau-fintech.com/shared-code/`, made by `scripts/build-shared-code.mjs` in the volau repo). The speech model itself (data, not code) still comes from Hugging Face. To add an outside library, keep an exact version on a Dimau site; do not add a public library site back to the list. Tried in a real browser at 1440 and 390 wide with the new rules on: nothing refused.
 
