@@ -1,3 +1,6 @@
+## 2026-12-27 - Claude - Only named places may run code on the page
+Owner approved on 27 Dec 2026, after the Dimau Bati check. The page rules in `cloudflare/_headers` now list where scripts may come from; the browser refuses any other. Who may frame the page is unchanged. Tried on the live site at 390 and 1440 wide before merging: nothing refused. **A script from a new address must be added to that list or it will not run.**
+
 ## 2026-12-26 - Claude - Easier to find on Google
 - Owner approved. The front page now tells search engines the app's name, what it does and who runs it (a small block in the page head). Nothing on the screen changed.
 - The block names the company as Dimau Group (Dimau Group Pte Limited, dimaugroup.com), the same as the foot of the page. It first said Dimau Fintech. A test holds it there.
