@@ -2,7 +2,7 @@
 <!-- Nothing is drawn, and no script runs, until this style file from outside has come. After 3 seconds the page goes on without it, in the
      device's own letters, and it is put in when it comes. Scripts from other addresses are "async", or stand after every script of our own:
      a "defer" one that hangs on a weak signal would hold back those written after it. -->
-<script id="fontWait">setTimeout(function(){var l=document.getElementById('webFonts'),n;if(!l||l.sheet)return;n=l.cloneNode();l.remove();document.head.appendChild(n);},3e3);</script>
+<script id="fontWait">setTimeout(function(){var l=document.getElementById('webFonts'),n;if(!l||l.sheet)return;n=l.cloneNode();n.media='print';n.onload=function(){n.media='all'};l.remove();document.head.appendChild(n);},3e3);</script>
 <link id="webFonts" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=20261206-menu"><link rel="stylesheet" href="films.css?v=20261213-films"><link rel="stylesheet" href="/shared-music/launcher.css?v=20261214-music3">
 <meta name="description" content="Watch the JESUS film in Fijian and an animated overview of every book of the Bible. Free, for family, choir and church.">
 <meta property="og:title" content="Films — Sere">
