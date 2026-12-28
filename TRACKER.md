@@ -1,3 +1,7 @@
+## 28 December 2026 · Codex · Open Sere Music Studio from the library and lyric editor
+
+Connect the existing Sere library and transcription editor to the music workspace in a separate tab. Preserve private drafts, music rights and the existing frame policy. All 64 local tests passed with local asset assembly and navigation checks on both pages at 320, 390, 768 and 1440 pixels.
+
 ## 2026-12-27 - Claude - Sere opens when addresses outside it do not answer
 - One bar of signal: an address is neither answered nor refused. Google's letters (a style file) stood in the way of everything, so Sere stayed empty for as long as it took. After 3 seconds the page now goes on in the device's own letters, and Google's are put in when they come.
 - Scripts from other addresses held back our own when written with `defer` before them, as those run in order. They are `async` now, or stand after every script of ours. **Keep it so for any new one**; `tests/weak-signal.test.mjs` fails otherwise.
