@@ -329,11 +329,14 @@ class CompanionElement extends HTMLElement {
   }
 
   applyPreferences() {
-    const svg = avatarSvg(this.prefs.avatar || this.profile.avatar);
-    this.ui.art.innerHTML = svg; this.ui.portrait.innerHTML = svg;
-    for (const at of [this.ui.art, this.ui.portrait]) {
-      const picture = at.querySelector('image');
-      picture?.addEventListener('error', () => { picture.parentNode.innerHTML = shapes.headphones.plain; }, { once: true });
+    const avatar = this.prefs.avatar || this.profile.avatar;
+    if (avatar !== this.shown) { // drawn again only for another character, so the picture does not flash
+      this.shown = avatar;
+      for (const at of [this.ui.art, this.ui.portrait]) {
+        at.innerHTML = avatarSvg(avatar);
+        const picture = at.querySelector('image');
+        picture?.addEventListener('error', () => { picture.parentNode.innerHTML = shapes.headphones.plain; }, { once: true });
+      }
     }
     this.toggleAttribute('data-calm', this.prefs.calm);
     this.setAttribute('data-side', this.prefs.side);

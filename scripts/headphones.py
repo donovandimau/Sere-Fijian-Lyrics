@@ -11,7 +11,7 @@ def mat(n,col,rough,metal=0,coat=0,tex=None,scale=3,sheen=0,bump=.4,brushed=0):
         i=t.nodes.new('ShaderNodeTexImage');i.image=bpy.data.images.load(os.path.join(D,f));i.projection='BOX';i.projection_blend=.3
         if data:i.image.colorspace_settings.name='Non-Color'
         t.links.new(mp.outputs['Vector'],i.inputs['Vector']);return i
-    if tex:
+    if tex: # the photo is only a pattern for height and light and dark; the colour is `col`
         i=im('lea_diff.jpg');bp=t.nodes.new('ShaderNodeBump');bp.inputs['Strength'].default_value=bump;bp.inputs['Distance'].default_value=.05;t.links.new(i.outputs['Color'],bp.inputs['Height']);t.links.new(bp.outputs['Normal'],b.inputs['Normal'])
         mx=t.nodes.new('ShaderNodeMix');mx.data_type='RGBA';mx.inputs[6].default_value=(*[c*.72 for c in col],1);mx.inputs[7].default_value=(*[min(1,c*1.25) for c in col],1);t.links.new(i.outputs['Color'],mx.inputs[0]);t.links.new(mx.outputs[2],b.inputs['Base Color'])
     if brushed:

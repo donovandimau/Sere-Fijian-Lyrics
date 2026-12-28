@@ -16,3 +16,7 @@ test('the purple face is gone, and a lost picture gets plain headphones', () => 
 test('all four pages load the new helper', () => {
   for (const f of ['index', 'films', 'practice', 'studio']) assert.match(read(f + '.html'), /dimau-companion\.js\?v=20261228-headphones/, f);
 });
+test('calm motion and the dock side do not draw the picture again', () => {
+  assert.match(js, /if \(avatar !== this\.shown\) \{[^\n]*\n\s+this\.shown = avatar;/);
+  assert.equal(js.match(/avatarSvg\(/g).length, 2, 'made in one place, used in one place');
+});
