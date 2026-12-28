@@ -14,9 +14,18 @@ test('the purple face is gone, and a lost picture gets plain headphones', () => 
   assert.match(js, /addEventListener\('error', \(\) => \{ picture\.parentNode\.innerHTML = shapes\.headphones\.plain/);
 });
 test('all four pages load the new helper', () => {
-  for (const f of ['index', 'films', 'practice', 'studio']) assert.match(read(f + '.html'), /dimau-companion\.js\?v=20261228-headphones/, f);
+  for (const f of ['index', 'films', 'practice', 'studio']) assert.match(read(f + '.html'), /dimau-companion\.js\?v=20261228-headphones2/, f);
 });
 test('calm motion and the dock side do not draw the picture again', () => {
-  assert.match(js, /if \(avatar !== this\.shown\) \{[^\n]*\n\s+this\.shown = avatar;/);
+  assert.match(js, /if \(!this\.shown\) \{[^\n]*\n\s+this\.shown = true;/);
   assert.equal(js.match(/avatarSvg\(/g).length, 2, 'made in one place, used in one place');
+});
+test('there are no cartoon characters, and no setting to choose one', () => {
+  assert.doesNotMatch(js, /avatar-choice|class="eyes"|flippers|class="wing"/);
+  assert.match(js, /const AVATARS = \['headphones'\];/);
+  assert.match(js, /class="side-choice"/); assert.match(js, /class="calm-choice"/);
+});
+test('a cartoon picked earlier is forgotten; where the helper sits is kept', () => {
+  const read1 = new Function("const AVATARS = ['headphones'];" + js.match(/function safePreferences[\s\S]*?\n}/)[0] + ';return safePreferences')();
+  assert.deepEqual(read1({ avatar: 'turtle', side: 'left', calm: true, x: 20, y: 90 }), { avatar: null, calm: true, side: 'left', x: 20, y: 90 });
 });

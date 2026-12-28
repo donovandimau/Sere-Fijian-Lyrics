@@ -1,3 +1,6 @@
+## 2026-12-28 - Claude - The helper is always the headphones
+Donovan said yes. The cartoon turtle, bird, lantern, dove, robot, ray and seed are gone from the helper, with the setting that chose them. Anyone who had picked one gets the headphones; where the helper sits, its side and calm motion are kept. Only Sere's copy of `dimau-companion.js` changed.
+
 ## 2026-12-28 - Claude - The helper button shows real-looking headphones
 Donovan said yes. The purple cartoon face with headphones is replaced by a picture of headphones made in Blender: `sere-headphones-20261228.webp`, how it is made in `docs/HEADPHONES.md`. It sits on a pale disc so that it shows on dark photos. Same place, size, dragging, chat and settings, on all four pages. If the picture cannot be fetched, plain drawn headphones show. The other characters a visitor can choose in the helper's settings are still drawings. `dimau-companion.js` now differs from the shared copy in this one place. Test: `tests/companion-headphones.test.mjs`. Not tried on a real phone. Risk: low.
 
