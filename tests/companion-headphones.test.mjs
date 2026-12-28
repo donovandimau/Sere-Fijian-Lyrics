@@ -29,3 +29,8 @@ test('a cartoon picked earlier is forgotten; where the helper sits is kept', () 
   const read1 = new Function("const AVATARS = ['headphones'];" + js.match(/function safePreferences[\s\S]*?\n}/)[0] + ';return safePreferences')();
   assert.deepEqual(read1({ avatar: 'turtle', side: 'left', calm: true, x: 20, y: 90 }), { avatar: null, calm: true, side: 'left', x: 20, y: 90 });
 });
+test('the name stands above the role, and the header picture keeps still', () => {
+  const css = read('dimau-companion.css');
+  assert.match(css, /^\.identity \{ display:flex; flex-direction:column;/m);
+  assert.match(css, /^\.portrait \.character[^{]*\{ animation:none; \}/m);
+});
