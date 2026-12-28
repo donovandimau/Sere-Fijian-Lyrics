@@ -1,6 +1,6 @@
-## 28 December 2026 · Codex · Group studio navigation
+## 28 December 2026 · Codex · Open Sere Music Studio from the library and lyric editor
 
-In progress on `codex/group-studio-links-20261228`. Connect the existing creative workspaces. Keep local projects, current domains, saved aliases and all access restrictions.
+Connect the existing Sere library and transcription editor to the music workspace in a separate tab. Preserve private drafts, music rights and the existing frame policy. All 64 local tests passed with local asset assembly and navigation checks on both pages at 320, 390, 768 and 1440 pixels.
 
 ## 2026-12-27 - Claude - Sere opens when addresses outside it do not answer
 - One bar of signal: an address is neither answered nor refused. Google's letters (a style file) stood in the way of everything, so Sere stayed empty for as long as it took. After 3 seconds the page now goes on in the device's own letters, and Google's are put in when they come.
