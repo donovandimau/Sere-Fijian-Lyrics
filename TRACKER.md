@@ -1,3 +1,6 @@
+## 2026-12-28 - Claude - The helper button shows real-looking headphones
+Donovan said yes. The purple cartoon face with headphones is replaced by a picture of headphones made in Blender: `sere-headphones-20261228.webp`, how it is made in `docs/HEADPHONES.md`. It sits on a pale disc so that it shows on dark photos. Same place, size, dragging, chat and settings, on all four pages. If the picture cannot be fetched, plain drawn headphones show. The other characters a visitor can choose in the helper's settings are still drawings. `dimau-companion.js` now differs from the shared copy in this one place. Test: `tests/companion-headphones.test.mjs`. Not tried on a real phone. Risk: low.
+
 ## 28 December 2026 · Codex · Open Sere Music Studio from the library and lyric editor
 
 Connect the existing Sere library and transcription editor to the music workspace in a separate tab. Preserve private drafts, music rights and the existing frame policy. All 64 local tests passed with local asset assembly and navigation checks on both pages at 320, 390, 768 and 1440 pixels.
