@@ -1,10 +1,11 @@
 /* Dimau Companion v1.0.2 — original Dimau code. See companion/README.md.
- * Sere's copy: the headphones are a picture (28 Dec 2026). Keep that when the shared version is copied in again. */
+ * Sere's copy (28 Dec 2026): the helper is always a picture of real-looking headphones, and the cartoon
+ * characters and the setting that chose them are gone. Keep that when the shared version is copied in again. */
 (() => {
 'use strict';
 const currentScript = document.currentScript;
 if (window.DimauCompanion) return;
-const AVATARS = ['turtle', 'bird', 'lantern', 'dove', 'headphones', 'robot', 'ray', 'seed'];
+const AVATARS = ['headphones'];
 
 function clampPosition(x, y, width, height, size = 76) {
   const finite = (value, fallback) => Number.isFinite(value) ? value : fallback;
@@ -34,7 +35,7 @@ function normaliseProfile(input) {
   return {
     id: input.id, app: bound(input.app || input.id, 100), name: bound(input.name || 'Bula', 60),
     role: bound(input.role || 'Your app companion', 120), greeting: bound(input.greeting, 500),
-    avatar: AVATARS.includes(input.avatar) ? input.avatar : 'robot',
+    avatar: 'headphones',
     theme: /^[a-z-]+$/.test(input.theme || '') ? input.theme : 'ocean',
     topics,
   };
@@ -76,25 +77,11 @@ function createTransport(endpoint, fetcher = fetch, origin = location.origin) {
 }
 
 
-// Original vector artwork. No upstream character or sprite assets.
-const face = '<g class="eyes" fill="#083b49"><ellipse cx="43" cy="48" rx="3" ry="4"/><ellipse cx="58" cy="48" rx="3" ry="4"/></g><path d="M46 57q5 5 10 0" fill="none" stroke="#083b49" stroke-width="2.4" stroke-linecap="round"/>';
-const shapes = {
-  turtle: '<g class="flippers" fill="#37b6a4"><ellipse cx="23" cy="59" rx="8" ry="17" transform="rotate(40 23 59)"/><ellipse cx="77" cy="59" rx="8" ry="17" transform="rotate(-40 77 59)"/><ellipse cx="31" cy="81" rx="6" ry="11"/><ellipse cx="68" cy="81" rx="6" ry="11"/></g><ellipse cx="50" cy="66" rx="28" ry="25" fill="#087e83"/><path d="m50 45 14 10v17L50 83 36 72V55z" fill="#6be0b2" stroke="#b9f6d4" stroke-width="2"/><circle cx="50" cy="45" r="22" fill="#a5ecd2"/>',
-  bird: '<path class="wing" d="M27 47Q-1 38 17 71L38 65M73 47q28-9 10 24L62 65" fill="#1799ca"/><ellipse cx="50" cy="60" rx="29" ry="32" fill="#7bd6ee"/><path d="M32 36Q26 9 48 24Q59 4 64 30" fill="#ffd27d"/><ellipse cx="50" cy="70" rx="17" ry="18" fill="#e8fbff"/><path d="m47 58 5-7 6 7-6 5" fill="#f3a743"/>',
-  lantern: '<path d="M36 28v-9q14-17 28 0v9" fill="none" stroke="#e7b56a" stroke-width="6"/><rect x="25" y="26" width="51" height="60" rx="20" fill="#ffcc80"/><rect x="32" y="33" width="37" height="43" rx="14" fill="#fff1c4"/><path d="M22 80h57v9H22zM31 22h39v9H31z" fill="#b97645"/><path class="spark" d="m77 17 3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#ffe9b5"/>',
-  dove: '<path class="wing" d="M32 62Q1 28 14 17q4 21 28 22M68 62q31-34 18-45-4 21-28 22" fill="#c1d7ff"/><path d="M31 64Q22 88 50 89q28-1 19-25l-4-25Q51 15 36 37z" fill="#fff"/><path d="m50 28 4-10 5 12" fill="#ecbc70"/><path d="m71 69 12-12m-7 8q-5-10-12-6m13 5q8 1 10-7" fill="none" stroke="#69bb8d" stroke-width="3"/>',
-  // Sere's own: a picture of real-looking headphones made in Blender (docs/HEADPHONES.md), no face, on a pale disc
-  // so that the dark metal shows on any photo. If it cannot be
-  // fetched, `plain` is drawn instead.
-  headphones: { photo: 'sere-headphones-20261228.webp', plain: '<circle cx="50" cy="52" r="50" fill="#fff" fill-opacity=".86"/><path d="M27 60V47a23 23 0 0 1 46 0v13" fill="none" stroke="#10304a" stroke-width="6" stroke-linecap="round"/><rect x="20" y="54" width="15" height="28" rx="7" fill="#a8542a"/><rect x="65" y="54" width="15" height="28" rx="7" fill="#a8542a"/>' },
-  robot: '<path d="M50 17V9" stroke="#64d2e0" stroke-width="4"/><circle class="spark" cx="50" cy="8" r="5" fill="#ffb0a3"/><rect x="20" y="24" width="61" height="54" rx="22" fill="#f0fbff"/><rect x="29" y="34" width="43" height="33" rx="13" fill="#6cdbc9"/><path d="M33 82q17 15 34 0" fill="#7e9dce"/><rect x="9" y="42" width="12" height="23" rx="6" fill="#87c8ec"/><rect x="81" y="42" width="12" height="23" rx="6" fill="#87c8ec"/>',
-  ray: '<path class="wing" d="M49 35Q17 11 7 47q4 27 36 24l8 24 8-25q30 3 35-24-9-36-42-11" fill="#7baedd"/><path d="M50 27q-30 14-25 36 25 24 51 0 4-23-26-36" fill="#bce8f5"/><path d="m32 34-6-15m42 15 6-15" stroke="#7baedd" stroke-width="6" stroke-linecap="round"/>',
-  seed: '<path class="wing" d="M50 37Q7 36 21 11q24 0 29 26M51 36Q87 30 83 9q-24-1-32 27" fill="#6cd997"/><path d="M49 18v25" stroke="#399c64" stroke-width="4"/><path d="M23 47q29-28 56 0v20q-6 26-29 24-24-1-27-25z" fill="#e6bf88"/><path d="M28 72q22 13 45 0" stroke="#bd8e58" stroke-width="3" fill="none"/>',
-};
-function avatarSvg(name) {
-  const key = AVATARS.includes(name) ? name : 'robot';
-  const shape = shapes[key];
-  const drawn = typeof shape === 'string' ? shape + face : '<circle cx="50" cy="52" r="50" fill="#fff" fill-opacity=".86" stroke="#fff" stroke-width="1.5"/><image href="' + new URL(shape.photo, currentScript?.src || document.baseURI).href + '" x="9" y="8" width="82" height="86"/>';
+// A picture of real-looking headphones made in Blender (docs/HEADPHONES.md), no face, on a pale disc
+// so that the dark metal shows on any photo. If it cannot be fetched, `plain` is drawn instead.
+const shapes = { headphones: { photo: 'sere-headphones-20261228.webp', plain: '<circle cx="50" cy="52" r="50" fill="#fff" fill-opacity=".86"/><path d="M27 60V47a23 23 0 0 1 46 0v13" fill="none" stroke="#10304a" stroke-width="6" stroke-linecap="round"/><rect x="20" y="54" width="15" height="28" rx="7" fill="#a8542a"/><rect x="65" y="54" width="15" height="28" rx="7" fill="#a8542a"/>' } };
+function avatarSvg() {
+  const drawn = '<circle cx="50" cy="52" r="50" fill="#fff" fill-opacity=".86" stroke="#fff" stroke-width="1.5"/><image href="' + new URL(shapes.headphones.photo, currentScript?.src || document.baseURI).href + '" x="9" y="8" width="82" height="86"/>';
   return '<svg viewBox="0 0 100 105" aria-hidden="true" focusable="false"><g class="character">' + drawn + '</g></svg>';
 }
 
@@ -214,7 +201,7 @@ const template = `
 <section class="panel" id="companion-panel" role="dialog" hidden>
   <header><span class="portrait" aria-hidden="true"></span><div class="identity"><strong class="name"></strong><span class="role"></span></div><button type="button" class="icon settings-toggle" aria-label="Companion settings" aria-expanded="false">⚙</button><button type="button" class="icon close" aria-label="Minimise companion">×</button></header>
   <div class="mode"></div>
-  <div class="settings" hidden><label>Character<select class="avatar-choice"></select></label><label>Dock side<select class="side-choice"><option value="right">Right</option><option value="left">Left</option></select></label><label class="check"><input type="checkbox" class="calm-choice"> Calm motion</label><button type="button" class="hide">Hide for this visit</button></div>
+  <div class="settings" hidden><label>Dock side<select class="side-choice"><option value="right">Right</option><option value="left">Left</option></select></label><label class="check"><input type="checkbox" class="calm-choice"> Calm motion</label><button type="button" class="hide">Hide for this visit</button></div>
   <div class="conversation" role="log" aria-live="polite" aria-relevant="additions text" aria-label="Companion conversation"></div>
   <nav class="tasks" aria-label="Suggested tasks"></nav>
   <p class="selection" hidden></p>
@@ -248,7 +235,7 @@ class CompanionElement extends HTMLElement {
     const link = document.createElement('link');
     link.rel = 'stylesheet'; link.href = options.cssURL;
     this.shadowRoot.prepend(link);
-    this.ui = Object.fromEntries(['anchor','bubble','art','badge','name-tag','panel','portrait','name','role','mode','settings','settings-toggle','avatar-choice','side-choice','calm-choice','hide','close','conversation','tasks','selection','attach','clear-context','read','send','include-page','status','stop','clear','restore'].map(k => [k, this.shadowRoot.querySelector('.' + k)]));
+    this.ui = Object.fromEntries(['anchor','bubble','art','badge','name-tag','panel','portrait','name','role','mode','settings','settings-toggle','side-choice','calm-choice','hide','close','conversation','tasks','selection','attach','clear-context','read','send','include-page','status','stop','clear','restore'].map(k => [k, this.shadowRoot.querySelector('.' + k)]));
     this.ui.question = this.shadowRoot.querySelector('textarea');
     this.setAttribute('data-theme', this.profile.theme);
     this.ui.name.textContent = this.profile.name;
@@ -258,12 +245,6 @@ class CompanionElement extends HTMLElement {
     this.ui.bubble.setAttribute('aria-label', 'Open ' + this.profile.name + ', ' + this.profile.role + '. Drag to move.');
     this.ui.mode.textContent = this.ask ? 'Connected assistant · sends only what you choose' : 'App guide · works locally';
     this.ui.read.disabled = !('speechSynthesis' in window && 'SpeechSynthesisUtterance' in window);
-    for (const avatar of AVATARS) {
-      const option = document.createElement('option'); option.value = avatar;
-      option.textContent = avatar[0].toUpperCase() + avatar.slice(1);
-      this.ui['avatar-choice'].append(option);
-    }
-    this.ui['avatar-choice'].value = this.prefs.avatar || this.profile.avatar;
     this.ui['side-choice'].value = this.prefs.side;
     this.ui['calm-choice'].checked = this.prefs.calm;
     this.applyPreferences();
@@ -282,7 +263,6 @@ class CompanionElement extends HTMLElement {
       this.ui.settings.hidden = !open;
       this.ui['settings-toggle'].setAttribute('aria-expanded', String(open));
     });
-    on(this.ui['avatar-choice'], 'change', () => { this.prefs.avatar = this.ui['avatar-choice'].value; this.applyPreferences(); this.persist(); });
     on(this.ui['side-choice'], 'change', () => {
       this.prefs.side = this.ui['side-choice'].value; this.prefs.x = null; this.prefs.y = null;
       this.applyPreferences(); this.persist();
@@ -329,11 +309,10 @@ class CompanionElement extends HTMLElement {
   }
 
   applyPreferences() {
-    const avatar = this.prefs.avatar || this.profile.avatar;
-    if (avatar !== this.shown) { // drawn again only for another character, so the picture does not flash
-      this.shown = avatar;
+    if (!this.shown) { // drawn once, so the picture does not flash when a setting changes
+      this.shown = true;
       for (const at of [this.ui.art, this.ui.portrait]) {
-        at.innerHTML = avatarSvg(avatar);
+        at.innerHTML = avatarSvg();
         const picture = at.querySelector('image');
         picture?.addEventListener('error', () => { picture.parentNode.innerHTML = shapes.headphones.plain; }, { once: true });
       }
