@@ -1,3 +1,10 @@
+## 2026-12-29 - Claude - Lyric videos can have a moving sea behind the words
+- In the studio, right under the preview: **Behind the words**, with Plain colour (as before, still the starting choice), Moving sea by day and Moving sea by night. The waves rise where the song is loud, light glints as sounds begin, and the sun or moon crosses the sky from the first second to the last. It shows in the preview and is in the saved video, in all three shapes. A project file keeps the choice; an older one opens with the plain colour.
+- `moving-sea.js` is Music Studio's drawing (its pull request 80) with one mend: on a device without a usable graphics chip the sun at the start and end is no longer grey. `sea-scene.js` joins it to this studio and listens to the song on the device. Both are fetched only when a sea is chosen; nothing is sent. If they do not come, the plain colour stays and the page says so.
+- **One version for all of it:** `?v=20261229-sea` in `studio.html`, `studio.js` and `sea-scene.js` must change together (`tests/sea-scene.test.mjs` fails otherwise).
+- With a sea, every word has a dark edge and a soft shadow. Without one, the video is drawn as before.
+- Tried in Chrome from 320 to 1440 wide, with two finished videos; in Safari's engine the sea was drawn, but songs cannot play there in our test machine. Not tried on a real phone. Risk: medium.
+
 ## 2026-12-28 - Claude - The helper is always the headphones
 Donovan said yes. The cartoon turtle, bird, lantern, dove, robot, ray and seed are gone from the helper, with the setting that chose them. Anyone who had picked one gets the headphones; where the helper sits, its side and calm motion are kept. Only Sere's copy of `dimau-companion.js` changed.
 
