@@ -37,7 +37,11 @@ test('every page loads the shared footer script, without a home-made Dimau mark 
 function at(css, selector, w, h) {
   const out = {}, take = (text) => { for (const m of text.matchAll(/([^{}]+)\{([^{}]*)\}/g)) if (m[1].trim() === selector) for (const d of m[2].split(';')) { const i = d.indexOf(':'); if (i > 0) out[d.slice(0, i).trim()] = d.slice(i + 1).trim(); } };
   css = css.replace(/\/\*[\s\S]*?\*\//g, '');
-  const fits = (q) => q.split(',').some((part) => [...part.matchAll(/\((min|max)-(width|height):(\d+)px\)/g)].every(([, k, side, n]) => k === 'min' ? (side === 'width' ? w : h) >= +n : (side === 'width' ? w : h) <= +n) && /width|height/.test(part));
+  const fits = (q) => q.split(',').some((part) => {
+    const sizes = [...part.matchAll(/\((min|max)-(width|height):\s*(\d+)px\)/g)];
+    assert.equal(sizes.length, (part.match(/width|height/g) || []).length, `a size this test cannot read: ${part}`);
+    return sizes.length > 0 && sizes.every(([, k, side, n]) => { const have = side === 'width' ? w : h; return k === 'min' ? have >= +n : have <= +n; });
+  });
   let rest = css;
   while (rest) {
     const m = rest.match(/@media([^{]+)\{((?:[^{}]*\{[^{}]*\})*[^{}]*)\}/); if (!m) { take(rest); break; }
@@ -68,6 +72,6 @@ test('the studio has the same low bar, with every link and Menu in it', () => {
   }
   for (const [w, h] of UPRIGHT) { assert.equal(at(css, '.topbar', w, h)['flex-wrap'], 'wrap'); assert.equal(at(css, '.topbar nav', w, h).flex, '1 0 100%'); }
   assert.deepEqual([...bar.matchAll(/<a href="([^"]+)"/g)].map((m) => m[1]), ['index.html', 'films.html', 'practice.html', 'studio.html']);
-  assert.ok(bar.indexOf('</nav>') < bar.indexOf('data-shared-music-slot') && bar.includes('<dimau-app-switcher>'));
+  assert.ok(bar.includes('</nav>') && bar.indexOf('</nav>') < bar.indexOf('data-shared-music-slot') && bar.includes('<dimau-app-switcher>'));
   assert.equal(at(css, '.preview-column', 1440, 900).top, '77px', 'the preview stops below the bar, not under it');
 });
