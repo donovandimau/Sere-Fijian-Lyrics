@@ -1,6 +1,6 @@
 ## 29 December 2026 · Codex · Task 3936 · Keep keyboard focus on the front photo
 
-Restore the shared v3.3 keyboard fix. The live phone page lost focus after one arrow press. Keep the existing photos, links and top bar.
+The published phone layout lost focus after one arrow press. Replaced v3.2 with the approved v3.3 from dimau-platform-standard (blob 10d30a5), changed the script URL for cached browsers and added repeated keyboard checks at 390 and 1440. Existing photo links and header stay intact. Hosted verification is pending.
 
 ## 2026-12-29 - Claude - The top bar stays low, also on a phone held sideways
 - The bar stays in place while the page scrolls. In the studio it was 205px high at every size (a phone held sideways is 320 to 390px), and the helper sat on Menu there so it could not be pressed. On Films and Practise it was 105 to 153px. Volau's shared script gives Menu a row of its own.
