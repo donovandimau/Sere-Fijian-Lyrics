@@ -24,9 +24,9 @@ body.sere-home .discover{
   --sw:calc(min(max(var(--smin),var(--stall)),var(--svw),(100vw - 2 * clamp(16px,4vw,72px)) * var(--scol)) / var(--sz))
 }
 @supports (height:100svh){body.sere-home .discover{--svh:100svh}}
-@media (max-width:900px){body.sere-home .discover{--sh:105px}}
 @media (max-width:899px){body.sere-home .discover{--svw:80vw;--scol:.9}}
-@media (max-width:640px){body.sere-home .discover{--sh:153px;--smin:240px;--svw:84vw}}
+@media (max-width:640px){body.sere-home .discover{--smin:240px;--svw:84vw}}
+@media (max-width:640px) and (min-height:501px){body.sere-home .discover{--sh:109px}}
 @media (min-width:1800px){body.sere-home .discover{--sz:1.2;--sh:69.8px}}
 @media (min-width:2300px){body.sere-home .discover{--sz:1.45;--sh:80.8px}}
 body.sere-home .discover .dd:empty{height:calc(var(--sw) * .75 + 16px);margin-bottom:var(--sdots);animation:sere-let-go 0s linear 20s forwards}

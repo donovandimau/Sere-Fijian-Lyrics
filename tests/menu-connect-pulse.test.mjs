@@ -31,3 +31,43 @@ test('every page loads the shared footer script, without a home-made Dimau mark 
     if(!/pulse\.dimau-fintech\.com\/embed\.js/.test(html))assert.match(tag[0],/data-no-pulse/,f);
   }
 });
+
+// 29 Dec 2026: the bar stays in place while the page scrolls, so it must stay low. In the studio it was 205px, most of a
+// phone held sideways. The declarations that apply to `selector` at one window size, later rules winning (these rules rise in strength).
+function at(css, selector, w, h) {
+  const out = {}, take = (text) => { for (const m of text.matchAll(/([^{}]+)\{([^{}]*)\}/g)) if (m[1].trim() === selector) for (const d of m[2].split(';')) { const i = d.indexOf(':'); if (i > 0) out[d.slice(0, i).trim()] = d.slice(i + 1).trim(); } };
+  css = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  const fits = (q) => q.split(',').some((part) => [...part.matchAll(/\((min|max)-(width|height):(\d+)px\)/g)].every(([, k, side, n]) => k === 'min' ? (side === 'width' ? w : h) >= +n : (side === 'width' ? w : h) <= +n) && /width|height/.test(part));
+  let rest = css;
+  while (rest) {
+    const m = rest.match(/@media([^{]+)\{((?:[^{}]*\{[^{}]*\})*[^{}]*)\}/); if (!m) { take(rest); break; }
+    take(rest.slice(0, m.index)); if (fits(m[1])) take(m[2]); rest = rest.slice(m.index + m[0].length);
+  }
+  return out;
+}
+const SIDEWAYS = [[480, 320], [568, 320], [640, 360], [640, 500], [667, 375], [844, 390], [900, 430]], UPRIGHT = [[320, 501], [320, 568], [390, 844], [640, 900]];
+
+test('the top bar is one row on a phone held sideways and on tablets, two rows only on an upright phone', () => {
+  const css = read('style.css'), bar = 'header.topbar:has(>.topbar-in)';
+  for (const [w, h] of [...SIDEWAYS, [641, 900], [820, 1180]]) {
+    assert.equal(at(css, bar, w, h)['flex-wrap'], 'nowrap', `${w}x${h}`); assert.equal(at(css, '.topbar-in', w, h)['flex-wrap'], undefined, `${w}x${h}`);
+    const nav = at(css, '.shared-music-header-actions nav', w, h); assert.notEqual(nav.width, '100%'); assert.equal(nav['overflow-x'], 'auto'); assert.match(nav['mask-image'], /transparent/);
+    assert.equal(nav['margin-right'], w <= 720 ? '87px' : undefined, 'the links leave room for Menu where it is lifted out of the row');
+  }
+  for (const [w, h] of UPRIGHT) { assert.equal(at(css, '.topbar-in', w, h)['flex-wrap'], 'wrap'); assert.equal(at(css, '.shared-music-header-actions nav', w, h).width, '100%'); assert.equal(at(css, '.shared-music-header-actions nav', w, h)['mask-image'], undefined); }
+  const lifted = 'header.topbar:has(>.topbar-in)>:is(dimau-app-switcher,.dimau-share-disclosure)';
+  for (const [w, h] of [...UPRIGHT, [568, 320], [720, 900]]) assert.equal(at(css, lifted, w, h).position, 'absolute', 'Menu is beside the music badge, not on a row of its own');
+  assert.equal(at(css, lifted, 721, 900).position, undefined);
+});
+
+test('the studio has the same low bar, with every link and Menu in it', () => {
+  const css = read('studio.css'), html = read('studio.html'), bar = html.match(/<header class="topbar">.*?<\/header>/s)[0];
+  for (const [w, h] of [...SIDEWAYS, [641, 900], [820, 1180], [1024, 600], [1440, 900]]) {
+    assert.equal(at(css, '.topbar', w, h)['flex-wrap'], undefined, `${w}x${h}`); assert.match(at(css, '.topbar', w, h).padding, /^\.5rem /);
+    const nav = at(css, '.topbar nav', w, h); assert.equal(nav.flex, '0 1 auto'); assert.equal(nav['min-width'], '0'); assert.equal(nav['overflow-x'], 'auto'); assert.equal(!!nav['mask-image'], w <= 720);
+  }
+  for (const [w, h] of UPRIGHT) { assert.equal(at(css, '.topbar', w, h)['flex-wrap'], 'wrap'); assert.equal(at(css, '.topbar nav', w, h).flex, '1 0 100%'); }
+  assert.deepEqual([...bar.matchAll(/<a href="([^"]+)"/g)].map((m) => m[1]), ['index.html', 'films.html', 'practice.html', 'studio.html']);
+  assert.ok(bar.indexOf('</nav>') < bar.indexOf('data-shared-music-slot') && bar.includes('<dimau-app-switcher>'));
+  assert.equal(at(css, '.preview-column', 1440, 900).top, '77px', 'the preview stops below the bar, not under it');
+});

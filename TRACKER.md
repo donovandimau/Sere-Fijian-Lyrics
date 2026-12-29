@@ -1,3 +1,10 @@
+## 2026-12-29 - Claude - The top bar stays low, also on a phone held sideways
+- The bar stays in place while the page scrolls. In the studio it was 205px high at every size (a phone held sideways is 320 to 390px), and the helper sat on Menu there so it could not be pressed. On Films and Practise it was 105 to 153px. Volau's shared script gives Menu a row of its own.
+- Now it is one row, 61px, on phones held sideways, tablets and computers, and two rows, 109px, on an upright phone, on all four pages. Every link, the music badge and Menu are still there. Where the links do not all fit they slide sideways and fade at the edge.
+- Also mended: on the front page 641 to 720px wide Menu lay over the last links; at 320px wide Menu's list started off the screen; in the studio on a computer the video preview went under the bar.
+- `sere-still.css` holds the new heights. **`?v=20261229-bar`** is the studio's one version now.
+- Tried on the real address with these files put in, in Chrome from 320 to 1440 wide; the heights also in Safari's engine. Not tried on a real phone. Risk: low.
+
 ## 2026-12-29 - Claude - Lyric videos can have a moving sea behind the words
 - In the studio, right under the preview: **Behind the words**, with Plain colour (as before, still the starting choice), Moving sea by day and Moving sea by night. The waves rise where the song is loud, light glints as sounds begin, and the sun or moon crosses the sky from the first second to the last. It shows in the preview and is in the saved video, in all three shapes. A project file keeps the choice; an older one opens with the plain colour.
 - `moving-sea.js` is Music Studio's drawing (its pull request 80) with one mend: on a device without a usable graphics chip the sun at the start and end is no longer grey. `sea-scene.js` joins it to this studio and listens to the song on the device. Both are fetched only when a sea is chosen; nothing is sent. If they do not come, the plain colour stays and the page says so.
