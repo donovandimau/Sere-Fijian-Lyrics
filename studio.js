@@ -1,5 +1,5 @@
 import {parseLyrics, distribute, validateCues, secondsLabel, parseTime, toLrc, toVtt, toPlainLyrics} from './lyrics-core.js';
-import {LyricRenderer} from './video-renderer.js?v=20261229-sea';
+import {LyricRenderer} from './video-renderer.js?v=20261229-bar';
 import {createTranscriber} from './transcriber.js';
 
 const $ = id => document.getElementById(id);
@@ -43,7 +43,7 @@ async function openSea() {
   seaFailed = false;
   try {
     // Another address on each try: some browsers remember that a file did not come.
-    seaFiles = await import(`./sea-scene.js?v=20261229-sea${seaTries++ ? `-${seaTries}` : ''}`);
+    seaFiles = await import(`./sea-scene.js?v=20261229-bar${seaTries++ ? `-${seaTries}` : ''}`);
     sea = await seaFiles.openSea({playing: () => !audio.paused, exporting: () => working, scene, redraw: () => renderer.render()});
     if (scene()) sea.show();
   } catch { seaFiles = null; seaFailed = true; }

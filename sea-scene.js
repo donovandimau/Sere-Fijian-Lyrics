@@ -1,7 +1,7 @@
 // The moving sea behind the words of a lyric video in the studio. studio.js fetches this only when someone chooses a sea.
 // moving-sea.js draws it, and is the same file as in Music Studio (repo dimau-music-studio): this one tells it what it needs
 // to know about Sere's studio, and listens to the song. Everything stays on the device.
-import './moving-sea.js?v=20261229-sea';
+import './moving-sea.js?v=20261229-bar';
 
 const Sea = globalThis.MovingSea;
 export const LONGEST = 15 * 60, BIGGEST = 150 * 1024 * 1024;      // as for transcribing: more would not fit in a phone's memory
