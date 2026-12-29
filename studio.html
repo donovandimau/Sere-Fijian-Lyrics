@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Turn your music into a lyric video, or transcribe, edit and download just the lyrics with Sere."><title>Lyrics & Video Studio · Sere</title><link rel="stylesheet" href="studio.css?v=20261106-header"><link rel="stylesheet" href="/shared-music/launcher.css?v=20261214-music3">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Turn your music into a lyric video, or transcribe, edit and download just the lyrics with Sere."><title>Lyrics & Video Studio · Sere</title><link rel="stylesheet" href="studio.css?v=20261229-sea"><link rel="stylesheet" href="/shared-music/launcher.css?v=20261214-music3">
 
 <link rel="canonical" href="https://sere.dimau-fintech.com/studio">
 <meta property="og:type" content="website">
@@ -64,6 +64,11 @@
 </section>
 <section class="preview-column" aria-label="Video preview and export" data-video-only>
 <div class="preview-card"><div class="preview-heading"><h2>Your video</h2><span>LIVE PREVIEW</span></div><div class="canvas-wrap"><canvas id="video-preview" width="1280" height="720" aria-label="Lyric video preview">Your browser needs canvas support to preview a lyric video.</canvas></div>
+<fieldset id="scene-choice" class="scene-choice"><legend>Behind the words</legend><div>
+<label><input type="radio" name="scene" value="" checked><i aria-hidden="true"></i><span>Plain colour</span><b aria-hidden="true">✓</b></label>
+<label><input type="radio" name="scene" value="sea-by-day"><img src="sere-sea-day-20261229.webp" alt="" width="240" height="150"><span>Moving sea by day</span><b aria-hidden="true">✓</b></label>
+<label><input type="radio" name="scene" value="sea-by-night"><img src="sere-sea-night-20261229.webp" alt="" width="240" height="150"><span>Moving sea by night</span><b aria-hidden="true">✓</b></label>
+</div><p id="scene-status" class="hint" role="status"></p></fieldset>
 <div class="export-actions"><button id="export-video" class="primary" type="button" disabled>Create lyric video</button><button id="cancel-export" type="button" hidden>Cancel export</button><a id="download-video" class="primary" download hidden>Download video</a></div>
 <progress id="export-progress" value="0" max="1" hidden aria-label="Video export progress"></progress><p id="export-status" role="status">Add music and lyrics to create your video.</p><p class="hint">Export includes your audio and takes the length of the track. Keep this tab in front while it renders.</p></div>
 <div class="panel timeline-panel"><div class="timeline-heading"><h2>Line timing</h2><button id="tap" type="button" disabled>Tap next line</button></div><p id="tap-status" role="status">Play the music, then tap when each line starts.</p>
@@ -72,7 +77,7 @@
 <p id="validation" role="status"></p></div>
 </section></div>
 </main><footer>Sere · Made for the music we carry.</footer>
-<script src="music-visualiser.js"></script><script src="songs.js"></script><script src="catalogue.js"></script><script type="module" src="studio.js"></script><script src="sere-pictures-20261113.js" defer></script>
+<script src="music-visualiser.js"></script><script src="songs.js"></script><script src="catalogue.js"></script><script type="module" src="studio.js?v=20261229-sea"></script><script src="sere-pictures-20261113.js" defer></script>
 <script src="/dimau-companion.js?v=20261228-headphones2" data-app="sere" defer></script>
 <script src="/shared-music/launcher.js?v=20261214-music3" defer></script>
 <script src="/dimau-share.js" defer></script>

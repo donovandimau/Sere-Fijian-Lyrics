@@ -1,5 +1,5 @@
 import {parseLyrics, distribute, validateCues, secondsLabel, parseTime, toLrc, toVtt, toPlainLyrics} from './lyrics-core.js';
-import {LyricRenderer} from './video-renderer.js';
+import {LyricRenderer} from './video-renderer.js?v=20261229-sea';
 import {createTranscriber} from './transcriber.js';
 
 const $ = id => document.getElementById(id);
@@ -26,27 +26,70 @@ allSongs.forEach((song, i) => {
   const option = new Option(`${song.title}${song.lyricsFijian ? ' · lyrics ready' : ` · ${song.artist || 'source link'}`}`, String(i));
   $('library-song').add(option);
 });
+/* ---------- the moving sea behind the words: fetched and drawn only once someone chooses it ---------- */
+const SCENES = ['', 'sea-by-day', 'sea-by-night'];
+let sea = null, seaFiles = null, seaTries = 0, seaFailed = false;
+const scene = () => document.querySelector('input[name="scene"]:checked')?.value || '';
+function setScene(id) {
+  for (const el of document.querySelectorAll('input[name="scene"]')) el.checked = el.value === (SCENES.includes(id) ? id : '');
+}
+const seaComing = () => !!scene() && !sea && !seaFailed;
+const listening = () => !!scene() && !!sea && !!tracks[trackIndex] && tracks[trackIndex].sound === undefined && !audio.error && !(audio.readyState && !Number.isFinite(audio.duration));
+function backdrop(context, time, width, height, duration) {
+  return !!sea && !!scene() && sea.draw(context, scene(), time, width, height, duration, tracks[trackIndex]?.sound);
+}
+async function openSea() {
+  if (sea || seaFiles) return;
+  seaFailed = false;
+  try {
+    // Another address on each try: some browsers remember that a file did not come.
+    seaFiles = await import(`./sea-scene.js?v=20261229-sea${seaTries++ ? `-${seaTries}` : ''}`);
+    sea = await seaFiles.openSea({playing: () => !audio.paused, exporting: () => working, scene, redraw: () => renderer.render()});
+    if (scene()) sea.show();
+  } catch { seaFiles = null; seaFailed = true; }
+  sceneChanged();
+}
+function hearTrack() {
+  const track = tracks[trackIndex];
+  if (!listening() || track.hearing || !Number.isFinite(audio.duration)) return;
+  track.hearing = true;
+  seaFiles.listen(track.file, audio.duration).catch(() => ({why: 'unread'})).then(sound => { track.sound = sound; if (track === tracks[trackIndex]) sceneChanged(); });
+}
+function sceneWords() {
+  if (!scene()) return '';
+  if (seaFailed) return 'The moving sea could not be fetched, so the plain colour stays for now. Check your connection, then choose the sea again.';
+  if (!sea) return 'Getting the moving sea…';
+  const track = tracks[trackIndex];
+  return seaFiles.words(scene(), {track: !!track, busy: listening(), sound: track?.sound});
+}
+function sceneChanged() { if (scene() && !sea && !seaFailed) openSea(); hearTrack(); update(); }
+$('scene-choice').addEventListener('change', () => { seaFailed = false; invalidateVideo(); sceneChanged(); if (sea && scene()) sea.show(); });
+// Choosing the same sea again is another try.
+$('scene-choice').addEventListener('click', event => { if (seaFailed && event.target.value) { seaFailed = false; sceneChanged(); } });
 function invalidateVideo() {
   exportMessageFixed = false;
   $('download-video').hidden = true;
   if (downloadUrl) { URL.revokeObjectURL(downloadUrl); downloadUrl = null; }
 }
 function configure() {
-  renderer.configure({cues, title: $('title').value || 'Your song', artist: $('artist').value, theme: $('theme').value, aspect: $('aspect').value});
+  renderer.configure({cues, title: $('title').value || 'Your song', artist: $('artist').value, theme: $('theme').value, aspect: $('aspect').value, backdrop: scene() ? backdrop : null});
 }
 function update() {
   for (const el of document.querySelectorAll('.editor input,.editor select,.editor textarea,.editor button,.timeline-panel button,.timeline-panel input')) el.disabled = working || transcribing || loadingRecording;
   for (const el of document.querySelectorAll('input[name="output"]')) el.disabled = working || transcribing || loadingRecording;
+  $('scene-choice').disabled = working || transcribing || loadingRecording;
+  if ($('scene-status').textContent !== sceneWords()) $('scene-status').textContent = sceneWords();
+  const wait = seaComing() || listening();
   for (const id of ['copy-lyrics','download-lyrics']) $(id).disabled = working || transcribing || loadingRecording || !toPlainLyrics($('lyrics').value);
   $('cancel-transcribe').disabled = false;
   $('cancel-source-audio').disabled = false;
   $('use-source-audio').disabled = working || transcribing || loadingRecording || !$('source-audio').options.length;
   const error = validateCues(cues, audio.duration);
   $('validation').textContent = dirty ? 'Build the timeline to apply your edited lyrics.' : error;
-  $('export-video').disabled = !tracks[trackIndex] || !Number.isFinite(audio.duration) || !!audio.error || audio.readyState < 1 || !!error || dirty || working || transcribing || loadingRecording;
+  $('export-video').disabled = !tracks[trackIndex] || !Number.isFinite(audio.duration) || !!audio.error || audio.readyState < 1 || !!error || dirty || wait || working || transcribing || loadingRecording;
   $('tap').disabled = !cues.length || !tracks[trackIndex] || working || dirty || transcribing || loadingRecording;
   $('transcribe').disabled = !tracks[trackIndex] || !Number.isFinite(audio.duration) || working || transcribing || loadingRecording;
-  if (!working && !exportMessageFixed) $('export-status').textContent = !tracks[trackIndex] ? 'Choose music to create your video.' : !cues.length ? 'Add lyrics and build a timeline to continue.' : dirty ? 'Build the timeline to apply your edited lyrics.' : error ? 'Check the line timing before creating a video.' : 'Ready to create your lyric video with audio.';
+  if (!working && !exportMessageFixed) $('export-status').textContent = !tracks[trackIndex] ? 'Choose music to create your video.' : !cues.length ? 'Add lyrics and build a timeline to continue.' : dirty ? 'Build the timeline to apply your edited lyrics.' : error ? 'Check the line timing before creating a video.' : seaComing() ? 'Getting the moving sea ready…' : wait ? 'Listening to your song, so that the sea can follow it…' : 'Ready to create your lyric video with audio.';
   configure();
 }
 function setOutput(mode) {
@@ -106,6 +149,7 @@ function projectSnapshot() {
   return {
     cues:cues.map(c=>({...c})),lyrics:$('lyrics').value,draftTiming,openEnded,dirty,tapIndex,automaticTitle,
     values:Object.fromEntries(['title','artist','theme','aspect','library-song'].map(id=>[id,$(id).value])),
+    scene:scene(),
     source:$('library-source').cloneNode(true),note:$('timing-note').textContent,
   };
 }
@@ -119,6 +163,7 @@ function selectTrack(index) {
     cues=project.cues.map(c=>({...c})); draftTiming=project.draftTiming; openEnded=project.openEnded;
     dirty=project.dirty; tapIndex=project.tapIndex; automaticTitle=project.automaticTitle;
     for(const [id,value] of Object.entries(project.values)) $(id).value=value;
+    setScene(project.scene);
     $('lyrics').value=project.lyrics;
     $('library-source').replaceChildren(...Array.from(project.source.childNodes,n=>n.cloneNode(true)));
     $('timing-note').textContent=project.note;
@@ -141,7 +186,7 @@ function selectTrack(index) {
     const match=matches.find(({song})=>song.lyricsFijian) || (matches.length===1?matches[0]:null);
     if(match){$('library-song').value=String(match.i);useSong(match.i);}
   }
-  message(`Loading ${tracks[index].file.name}…`); invalidateVideo(); table();
+  message(`Loading ${tracks[index].file.name}…`); invalidateVideo(); table(); sceneChanged();
 }
 function addTracks(files, {initialProject} = {}) {
   if (working) return;
@@ -168,7 +213,7 @@ audio.addEventListener('loadedmetadata', () => {
   message(`${tracks[trackIndex]?.file.name || 'Track'} · ${secondsLabel(audio.duration)}`);
   if (draftTiming && cues.length) cues = distribute(cues.map(c => c.text), audio.duration);
   else if (openEnded && cues.length) cues[cues.length-1].end = audio.duration;
-  table();
+  table(); sceneChanged();
 });
 audio.addEventListener('error', () => {message('This browser could not play that file. Convert it to MP3, WAV or OGG and choose it again.'); update();});
 audio.addEventListener('timeupdate', () => {
@@ -289,7 +334,7 @@ $('save-project').addEventListener('click', () => {
   if (dirty) applyText();
   const error = validateCues(cues,audio.duration);
   if(dirty || error) { $('validation').textContent = dirty ? 'Build a valid timeline before saving.' : error; return; }
-  const project = {format:'sere-project',version:1,title:$('title').value,artist:$('artist').value,theme:$('theme').value,aspect:$('aspect').value,audioName:tracks[trackIndex]?.file.name || '',cues};
+  const project = {format:'sere-project',version:1,title:$('title').value,artist:$('artist').value,theme:$('theme').value,aspect:$('aspect').value,scene:scene(),audioName:tracks[trackIndex]?.file.name || '',cues};
   download(new Blob([JSON.stringify(project,null,2)],{type:'application/json'}),`${fileName()}.sere.json`);
 });
 function loadProject(project) {
@@ -300,6 +345,7 @@ function loadProject(project) {
   automaticTitle = false;
   if (['lagoon','sunset','midnight'].includes(project.theme)) $('theme').value = project.theme;
   if (['landscape','portrait','square'].includes(project.aspect)) $('aspect').value = project.aspect;
+  setScene(project.scene); sceneChanged();
   $('lyrics').value = cues.map(c => c.text).join('\n'); dirty = false; draftTiming = false; openEnded = false; tapIndex = 0;
   $('library-song').value = ''; $('library-source').textContent = '';
   resetLyricsStatus();
@@ -373,4 +419,4 @@ if (selected) {const i=allSongs.findIndex(s => s.id===selected || s.title===sele
 const requestedOutput = new URLSearchParams(location.search).get('output');
 if (requestedOutput === 'lyrics') document.querySelector('input[name="output"][value="lyrics"]').checked = true;
 setOutput(document.querySelector('input[name="output"]:checked').value);
-configure(); table();
+configure(); table(); sceneChanged();

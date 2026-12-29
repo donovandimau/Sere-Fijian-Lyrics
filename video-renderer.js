@@ -5,9 +5,9 @@ const SIZES = {
 };
 
 const THEMES = {
-  lagoon: { top: '#072c39', bottom: '#061b2b', glow: '#1c7180', accent: '#7ce8cc', ink: '#f5fff9', muted: '#a3bfca' },
-  sunset: { top: '#713c49', bottom: '#251e37', glow: '#bf6d59', accent: '#ffd49c', ink: '#fff7ee', muted: '#dbc0c6' },
-  midnight: { top: '#24234d', bottom: '#0c142b', glow: '#554485', accent: '#c4b2ff', ink: '#faf6ff', muted: '#b1b4d1' },
+  lagoon: { top: '#072c39', bottom: '#061b2b', glow: '#1c7180', accent: '#7ce8cc', ink: '#f5fff9', muted: '#a3bfca', scene: '#7dffd4' },
+  sunset: { top: '#713c49', bottom: '#251e37', glow: '#bf6d59', accent: '#ffd49c', ink: '#fff7ee', muted: '#dbc0c6', scene: '#ffd36b' },
+  midnight: { top: '#24234d', bottom: '#0c142b', glow: '#554485', accent: '#c4b2ff', ink: '#faf6ff', muted: '#b1b4d1', scene: '#dccbff' },
 };
 
 // A media element can only belong to one MediaElementAudioSourceNode.
@@ -277,15 +277,8 @@ export class LyricRenderer {
     return lines;
   }
 
-  _draw() {
-    if (this._destroyed) return;
-    const { canvas, context: ctx, audio } = this;
-    const settings = this._exportSettings || this.settings;
-    const theme = THEMES[settings.theme];
-    const w = canvas.width, h = canvas.height, unit = Math.min(w, h);
-    const time = Math.max(0, finite(audio.currentTime));
-    const duration = finite(audio.duration, Math.max(1, ...settings.cues.map((cue) => finite(cue.end, cue.start + 4))));
-    const margin = unit * 0.075;
+  /** The colours behind the words when no moving picture is chosen. */
+  _plain(ctx, theme, w, h, unit, time) {
     const gradient = ctx.createLinearGradient(0, 0, w, h);
     gradient.addColorStop(0, theme.top);
     gradient.addColorStop(1, theme.bottom);
@@ -308,30 +301,60 @@ export class LyricRenderer {
       ctx.stroke();
     }
     ctx.restore();
+  }
+
+  _draw() {
+    if (this._destroyed) return;
+    const { canvas, context: ctx, audio } = this;
+    const settings = this._exportSettings || this.settings;
+    const theme = THEMES[settings.theme];
+    const w = canvas.width, h = canvas.height, unit = Math.min(w, h);
+    const time = Math.max(0, finite(audio.currentTime));
+    const duration = finite(audio.duration, Math.max(1, ...settings.cues.map((cue) => finite(cue.end, cue.start + 4))));
+    const margin = unit * 0.075;
+    let scene = false;
+    if (settings.backdrop) {
+      ctx.save();
+      try { scene = settings.backdrop(ctx, time, w, h, duration) === true; } catch { /* The plain colours stand in for it. */ }
+      ctx.restore();
+    }
+    // Words on a moving picture are lighter, with a soft shadow, so that they read clearly on every part of it.
+    const { ink, muted, accent } = scene ? { ink: '#ffffff', muted: '#f1faff', accent: theme.scene } : theme;
+    if (!scene) this._plain(ctx, theme, w, h, unit, time);
     if (settings.visuals?.enabled && globalThis.DimauMusicVisuals) {
       ctx.save(); ctx.globalAlpha = .35;
       globalThis.DimauMusicVisuals.draw(ctx, w, h, settings.visuals, this._visualState ||= {}, globalThis.DimauMusicVisuals.sample(audio), false);
       ctx.restore();
     }
+    const say = (text, x, y) => {
+      if (scene) {      // a dark edge and a soft shadow: light on the water never eats into a letter
+        ctx.save();
+        ctx.shadowColor = 'rgba(2,24,48,.8)'; ctx.shadowBlur = unit * 0.018;
+        ctx.strokeStyle = 'rgba(3,34,66,.6)'; ctx.lineWidth = unit * 0.0055; ctx.lineJoin = 'round';
+        ctx.strokeText(text, x, y);
+        ctx.restore();
+      }
+      ctx.fillText(text, x, y);
+    };
     ctx.textBaseline = 'middle';
     ctx.textAlign = 'left';
-    ctx.fillStyle = theme.accent;
+    ctx.fillStyle = accent;
     ctx.font = `700 ${unit * 0.022}px system-ui, sans-serif`;
-    ctx.fillText('S E R E  /  LYRIC STUDIO', margin, margin);
+    say('S E R E  /  LYRIC STUDIO', margin, margin);
     ctx.textAlign = 'right';
-    ctx.fillStyle = theme.muted;
+    ctx.fillStyle = muted;
     ctx.font = `500 ${unit * 0.018}px system-ui, sans-serif`;
-    ctx.fillText('MADE WITH SERE', w - margin, h - margin);
+    say('MADE WITH SERE', w - margin, h - margin);
 
     ctx.textAlign = 'center';
-    ctx.fillStyle = theme.ink;
+    ctx.fillStyle = ink;
     ctx.font = `600 ${unit * 0.038}px system-ui, sans-serif`;
     const titleLines = this._wrap(settings.title, w - margin * 2, 2);
-    titleLines.forEach((line, index) => ctx.fillText(line, w / 2, h * 0.2 + index * unit * 0.046));
+    titleLines.forEach((line, index) => say(line, w / 2, h * 0.2 + index * unit * 0.046));
     if (settings.artist) {
-      ctx.fillStyle = theme.muted;
+      ctx.fillStyle = muted;
       ctx.font = `400 ${unit * 0.024}px system-ui, sans-serif`;
-      ctx.fillText(this._wrap(settings.artist, w - margin * 2, 1)[0], w / 2, h * 0.2 + titleLines.length * unit * 0.046 + unit * 0.012);
+      say(this._wrap(settings.artist, w - margin * 2, 1)[0], w / 2, h * 0.2 + titleLines.length * unit * 0.046 + unit * 0.012);
     }
 
     let index = -1;
@@ -355,35 +378,35 @@ export class LyricRenderer {
     let highlightWidth = widths.reduce((sum, width) => sum + width, 0) * sweep;
     lines.forEach((line, i) => {
       const y = top + i * lineHeight;
-      ctx.fillStyle = theme.ink;
-      ctx.fillText(line, w / 2, y);
+      ctx.fillStyle = ink;
+      say(line, w / 2, y);
       if (cue && highlightWidth > 0) {
         ctx.save();
         ctx.beginPath();
         ctx.rect(w / 2 - widths[i] / 2, y - lineHeight / 2, Math.min(widths[i], highlightWidth), lineHeight);
         ctx.clip();
-        ctx.fillStyle = theme.accent;
+        ctx.fillStyle = accent;
         ctx.fillText(line, w / 2, y);
         ctx.restore();
         highlightWidth -= widths[i];
       }
     });
     if (upcoming) {
-      ctx.font = `500 ${unit * 0.027}px system-ui, sans-serif`;
-      ctx.fillStyle = theme.muted;
+      ctx.font = `${scene ? 600 : 500} ${unit * 0.027}px system-ui, sans-serif`;
+      ctx.fillStyle = muted;
       const nextLines = this._wrap(upcoming.text, w - margin * 2.5, 2);
       const nextTop = Math.min(h * 0.79, top + lines.length * lineHeight + unit * 0.055);
-      nextLines.forEach((line, i) => ctx.fillText(line, w / 2, nextTop + i * unit * 0.036));
+      nextLines.forEach((line, i) => say(line, w / 2, nextTop + i * unit * 0.036));
     }
     const progressY = h - margin - unit * 0.065;
-    ctx.fillStyle = `${theme.ink}25`;
+    ctx.fillStyle = `${ink}25`;
     ctx.fillRect(margin, progressY, w - margin * 2, unit * 0.005);
-    ctx.fillStyle = theme.accent;
+    ctx.fillStyle = accent;
     ctx.fillRect(margin, progressY, (w - margin * 2) * clamp(time / Math.max(0.01, duration), 0, 1), unit * 0.005);
     ctx.textAlign = 'left';
-    ctx.fillStyle = theme.muted;
+    ctx.fillStyle = muted;
     ctx.font = `500 ${unit * 0.02}px system-ui, sans-serif`;
-    ctx.fillText(`${clock(time)} / ${clock(duration)}`, margin, h - margin);
+    say(`${clock(time)} / ${clock(duration)}`, margin, h - margin);
   }
 
   _state(state, message) { this.onState?.({ state, ...(message ? { message } : {}) }); }
