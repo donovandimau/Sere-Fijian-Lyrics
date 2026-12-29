@@ -1,3 +1,7 @@
+## 29 December 2026 · Codex · Task 3936 · Keep keyboard focus on the front photo
+
+Restore the shared v3.3 keyboard fix. The live phone page lost focus after one arrow press. Keep the existing photos, links and top bar.
+
 ## 2026-12-29 - Claude - The top bar stays low, also on a phone held sideways
 - The bar stays in place while the page scrolls. In the studio it was 205px high at every size (a phone held sideways is 320 to 390px), and the helper sat on Menu there so it could not be pressed. On Films and Practise it was 105 to 153px. Volau's shared script gives Menu a row of its own.
 - Now it is one row, 61px, on phones held sideways, tablets and computers, and two rows, 109px, on an upright phone, on all four pages. Every link, the music badge and Menu are still there. Where the links do not all fit they slide sideways and fade at the edge.
