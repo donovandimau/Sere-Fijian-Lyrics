@@ -64,6 +64,20 @@ test('on a device without a chip the sun is drawn after the sky is darkened for 
   assert.ok(clips.filter(([i]) => i < dark[1]).at(-1)[1] > 300, 'the second time only the water');
 });
 
+test('the sea shown for a moment when it is chosen never shifts the waves once the song has played', async () => {
+  const was = [globalThis.requestAnimationFrame, performance.now]; let now = 1000, next = null, playing = false;
+  globalThis.requestAnimationFrame = (f) => { next = f; }; performance.now = () => now;
+  try {
+    await openSea(page({ playing: () => playing })); const time = () => Sea.moment('sea-by-day', 5, 'gentle', 16, 9).time, first = time();
+    Sea.show(); now += 3000; next(); assert.ok(time() > first + 2, 'it moves before the song is played');
+    playing = true; assert.equal(time(), first); playing = false; assert.equal(time(), first, 'the same waves after a pause');
+  } finally { [globalThis.requestAnimationFrame, performance.now] = was; }
+});
+
+test('a song that fails to be listened to never holds the video back', () => {
+  assert.match(read('studio.js'), /seaFiles\.listen\([^\n]*\)\.catch\(\(\) => \(\{why: 'unread'\}\)\)\.then/);
+});
+
 const audio = () => Object.assign(new EventTarget(), { currentTime: 1, duration: 40, paused: true });
 function video(options) {
   const cx = surface(), r = new LyricRenderer({ width: 0, height: 0, getContext: () => cx }, audio());

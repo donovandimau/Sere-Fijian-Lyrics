@@ -100,9 +100,10 @@
   /** Everything a frame needs. x and y of the sun or moon are parts of the width and height, from the top left. */
   function moment(id, t, motion, W, H) {
     t = Number.isFinite(t) ? Math.max(0, t) : 0;
+    if (root.dmsPlaying?.()) peeked = 0;      // once the song has played, a pause never moves the waves on
     const p = song.end > 0 ? clamp(t / song.end) : 0, sky = W > H ? .55 : .53, v = PACE[motion] ?? 1, b = lastBeat(song.beats, t);
     return {
-      id, p, sky, time: 40 + (t + (root.dmsPlaying?.() ? 0 : peeked)) * v, swell: v ? at(song.level, t) : CALM,
+      id, p, sky, time: 40 + (t + peeked) * v, swell: v ? at(song.level, t) : CALM,
       x: blend(.14, .86, p), y: sky - (.035 + .83 * sky * Math.sin(Math.PI * p)), colours: light(id, p),
       beat: b.n, glint: v ? Math.exp(-b.ago * 4.2) * Math.min(1, b.ago / .03 + .35) : 0,
     };

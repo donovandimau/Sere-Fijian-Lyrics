@@ -53,7 +53,7 @@ function hearTrack() {
   const track = tracks[trackIndex];
   if (!listening() || track.hearing || !Number.isFinite(audio.duration)) return;
   track.hearing = true;
-  seaFiles.listen(track.file, audio.duration).then(sound => { track.sound = sound; if (track === tracks[trackIndex]) sceneChanged(); });
+  seaFiles.listen(track.file, audio.duration).catch(() => ({why: 'unread'})).then(sound => { track.sound = sound; if (track === tracks[trackIndex]) sceneChanged(); });
 }
 function sceneWords() {
   if (!scene()) return '';
