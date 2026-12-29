@@ -75,3 +75,10 @@ test('the studio has the same low bar, with every link and Menu in it', () => {
   assert.ok(bar.includes('</nav>') && bar.indexOf('</nav>') < bar.indexOf('data-shared-music-slot') && bar.includes('<dimau-app-switcher>'));
   assert.equal(at(css, '.preview-column', 1440, 900).top, '77px', 'the preview stops below the bar, not under it');
 });
+
+test('on the narrowest phones the list of Menu is moved in from the left edge, and the app switcher stands clear of Menu', () => {
+  const css = read('style.css'), list = 'header.topbar>.dimau-share-disclosure>div', side = 'header.topbar:has(>.dimau-share-disclosure)>dimau-app-switcher';
+  assert.equal(at(css, list, 320, 568)['margin-inline-end'], '-24px'); assert.equal(at(css, list, 351, 700)['margin-inline-end'], undefined);
+  for (const [w, h] of [[320, 568], [390, 844], [568, 320], [720, 900]]) assert.equal(at(css, side, w, h).right, 'calc(var(--g,1rem) + 139px)', `${w}x${h}`);
+  assert.equal(at(css, side, 721, 900).right, undefined);
+});
