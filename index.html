@@ -29,19 +29,17 @@
 <style>#song-dialog .actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(125px,100%),1fr));gap:8px}#song-dialog .actions a{display:flex;flex-direction:column;gap:6px;white-space:normal;text-align:center;padding:9px}.verse-map{display:flex;align-items:end;gap:5px;overflow:auto;margin-bottom:10px}.verse-map button{background:none;color:inherit;flex:1 0 44px;min-height:52px;padding:4px;border:0}.verse-map span{display:block;background:#0b7673;margin-bottom:4px}.verse-map [aria-pressed=true]{outline:2px solid currentColor;outline-offset:-2px}</style>
 <style>.discover{margin:14px auto 0;min-width:0}.discover .dd-dots{margin-top:10px}</style>
 <link rel="stylesheet" href="sere-front.css?v=20261220-front">
-<script defer src="/dimau-deck.js?v=20261222-deck32"></script>
+<script defer src="/dimau-deck.js?v=20261229-keys"></script>
 <script defer src="/sere-deck.js?v=20261214"></script>
 <script src="https://cdn.dimau-fintech.com/dimau-switcher.js" async></script>
 <style>.topbar:has(>.topbar-in){display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end}.topbar>.topbar-in{flex:1 1 0;min-width:0}.topbar dimau-app-switcher~.dimau-share-disclosure{margin-inline-start:0}@media(max-width:900px){.topbar>.topbar-in{flex-basis:100%}}</style>
 <!-- 24 Dec 2026: the page holds still while it loads (room for the deck, its dots and the guide). -->
-<link rel="stylesheet" href="sere-still.css?v=20261229"><script defer src="/sere-still.js?v=20261227"></script><noscript><style>body.sere-home .discover{display:none}</style></noscript>
+<link rel="stylesheet" href="sere-still.css?v=20261229-grid"><script defer src="/sere-still.js?v=20261227"></script><noscript><style>body.sere-home .discover{display:none}</style></noscript>
 <script type="application/ld+json">{"@context" : "https://schema.org", "@graph" : [{"@type" : "WebSite", "@id" : "https://sere.dimau-fintech.com/#website", "name" : "Sere", "url" : "https://sere.dimau-fintech.com/", "description" : "Searchable Fijian song lyrics, each with its source — and a studio to make lyric videos from your own music.", "inLanguage" : "en", "image" : "https://sere.dimau-fintech.com/og-culture-fijian-lyrics-premium-20261103.jpg", "publisher" : {"@id" : "https://dimaugroup.com/#organization"}}, {"@type" : "Organization", "@id" : "https://dimaugroup.com/#organization", "name" : "Dimau Group", "legalName" : "Dimau Group Pte Limited", "url" : "https://dimaugroup.com/"}]}</script>
 </head>
 <body class="sere-home"><a class="skip" href="#main">Skip to content</a>
 <header class="topbar"><div class="topbar-in"><a class="brand" href="index.html" aria-label="Sere home"><span class="brand-mark" aria-hidden="true">♪</span><span class="brand-name">Sere</span></a><div class="shared-music-header-actions"><nav aria-label="Main"><a href="index.html" aria-current="page">Song library</a><a href="films.html">Films</a><a href="practice.html">Practise</a><a href="studio.html">Create a lyric video</a><a href="studio.html?output=lyrics">Transcribe lyrics</a><button type="button" class="nav-item" data-dimau-connect>Connect</button><button type="button" class="nav-item" data-dimau-pulse>Pulse alerts</button></nav><span data-shared-music-slot></span></div></div><dimau-app-switcher></dimau-app-switcher></header>
 <main id="main">
-<!-- 14 Dec 2026: Discover deck (dimau-deck.js), the first thing under the header. Photos are 1200x900 (ratio 900/1200), so nothing is cropped. -->
-<div class="discover" aria-label="Discover Sere" role="group"><div class="dd" data-dd-key="home" id="sereDeck"></div></div>
 <section class="hero">
 <div class="songbook">
   <figure class="hero-photo"><img src="/sere-photo-20261202-1536.webp" srcset="/sere-photo-20261202-800.webp 800w, /sere-photo-20261202-1536.webp 1536w" sizes="(max-width:580px) 94vw, 500px" width="1536" height="768" alt="A village church choir in white sings together, light coming through the open louvre windows." decoding="async" fetchpriority="high"><figcaption class="hero-words">
@@ -63,6 +61,8 @@
   <a href="https://lyrics.dimau-fintech.com/" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;justify-content:center;padding:0 16px;min-height:46px;border-radius:12px;background:#07554e;color:white;text-decoration:none;font-weight:700">Open Music Studio ↗</a>
 </nav>
 <section class="block" aria-labelledby="featured-heading"><div class="block-head"><h2 id="featured-heading">Sere songs</h2><p id="count" aria-live="polite"></p></div><div id="songs" class="grid feature-grid"></div></section>
+<!-- The live guide places Discover after the featured songs. Start it here to keep focus and layout steady. -->
+<div class="discover" aria-label="Discover Sere" role="group"><div class="dd" data-dd-key="home" id="sereDeck"></div></div>
 <section class="block" id="meaning-block" aria-labelledby="meaning-heading" hidden><div class="block-head"><h2 id="meaning-heading">Close in meaning</h2><p id="meaning-count" aria-live="polite"></p></div><p class="note">Songs whose title, labels or words are close to what you typed, even without the same words. Found by an AI model, so check each one.</p><div id="meaning" class="grid cat-grid"></div></section>
 <div class="vig-mount" data-vig="library"></div>
 <section class="block" aria-labelledby="catalogue-heading"><div class="block-head"><h2 id="catalogue-heading">From other song collections</h2><p id="catalogue-count" aria-live="polite"></p></div><p id="catalogue-overview" class="note"></p><div id="catalogue" class="grid cat-grid"></div><nav class="catalogue-pages" aria-label="Catalogue pages"><button type="button" id="catalogue-previous" aria-controls="catalogue">Previous</button><span id="catalogue-page"></span><button type="button" id="catalogue-next" aria-controls="catalogue">Next</button></nav></section>

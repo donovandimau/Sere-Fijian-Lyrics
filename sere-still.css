@@ -60,3 +60,28 @@ html.sere-no-deck body.sere-home .discover .dd:empty{height:0;animation:none}
 @media (min-width:900px){body.sere-home .hero:has(.record[hidden]:not([data-ready])){display:grid}}
 body.sere-home .hero-words:has(.record[hidden]:not([data-ready]))::after{content:"";display:block;height:calc(1.1 * clamp(1.7rem,3.4vw,2.7rem) + 2.16rem)}
 @media (max-width:580px){body.sere-home .hero-words:has(.record[hidden]:not([data-ready]))::after{height:calc(1.1 * clamp(1.7rem,3.4vw,2.7rem) + 2.1rem)}}
+
+/* The guide switches to two columns at 980px. Reserve both before it
+   loads so the photos do not change size. The centred grid item needs
+   an explicit width because its cards are positioned absolutely. */
+.discover #sereDeck{width:100%;min-width:0}
+@media (min-width:980px){
+  /* Match the later noscript rule in specificity so it can still hide the deck. */
+  :where(html:not(.sere-no-guide)) body.sere-home .discover:where(:not([hidden]):not(:has([data-dimau-topic-panel]))){
+    display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:24px;align-items:start;
+    --sw:calc(min(max(var(--smin),var(--stall)),var(--svw),(100vw - 2 * clamp(16px,4vw,72px) - 24px * var(--sz)) * 11 / 21 * var(--scol)) / var(--sz))
+  }
+  html:not(.sere-no-guide) .sere-home #main .discover:not(:has([data-dimau-topic-panel]))::after{grid-area:1/2/3/3}
+  .sere-home #main .discover .dd-dots{grid-area:2/1}
+}
+
+
+/* Start the phone search and collection in the same order as the guide. */
+@media (max-width:720px){
+  .sere-home #main .hero{display:flex;flex-direction:column;reading-flow:flex-visual;align-items:stretch;gap:10px;padding-block:12px}
+  .sere-home #main .hero .search{order:-2;width:100%;max-width:none;align-self:stretch}
+  .sere-home #main .hero .search #q{width:100%;max-width:none;box-sizing:border-box}
+  .sere-home #main .hero .collection{order:-1}
+  .sere-home #main .songbook,.sere-home #main .hero-photo{margin-block:0;padding-block:0}
+  .sere-home #main .stats{font-size:13px}
+}
