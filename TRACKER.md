@@ -1,5 +1,49 @@
 ## 2026-12-23 - Claude - Top deck: arrow keys keep working
 - Owner: "red team this, and fix it". After one arrow key the shared deck dropped keyboard focus, so only one more card could be reached. Focus now follows the front card. Shared `dimau-deck.js` v3.3 from the master (dimau-platform-standard), tag `?v=20261223-deck33`.
+## 2026-12-29 - Claude - The top bar stays low, also on a phone held sideways
+- The bar stays in place while the page scrolls. In the studio it was 205px high at every size (a phone held sideways is 320 to 390px), and the helper sat on Menu there so it could not be pressed. On Films and Practise it was 105 to 153px. Volau's shared script gives Menu a row of its own.
+- Now it is one row, 61px, on phones held sideways, tablets and computers, and two rows, 109px, on an upright phone, on all four pages. Every link, the music badge and Menu are still there. Where the links do not all fit they slide sideways and fade at the edge.
+- Also mended: on the front page 641 to 720px wide Menu lay over the last links; at 320px wide Menu's list started off the screen; in the studio on a computer the video preview went under the bar.
+- `sere-still.css` holds the new heights. **`?v=20261229-bar`** is the studio's one version now.
+- Tried on the real address with these files put in, in Chrome from 320 to 1440 wide; the heights also in Safari's engine. Not tried on a real phone. Risk: low.
+
+## 2026-12-29 - Claude - Lyric videos can have a moving sea behind the words
+- In the studio, right under the preview: **Behind the words**, with Plain colour (as before, still the starting choice), Moving sea by day and Moving sea by night. The waves rise where the song is loud, light glints as sounds begin, and the sun or moon crosses the sky from the first second to the last. It shows in the preview and is in the saved video, in all three shapes. A project file keeps the choice; an older one opens with the plain colour.
+- `moving-sea.js` is Music Studio's drawing (its pull request 80) with one mend: on a device without a usable graphics chip the sun at the start and end is no longer grey. `sea-scene.js` joins it to this studio and listens to the song on the device. Both are fetched only when a sea is chosen; nothing is sent. If they do not come, the plain colour stays and the page says so.
+- **One version for all of it:** `?v=20261229-sea` in `studio.html`, `studio.js` and `sea-scene.js` must change together (`tests/sea-scene.test.mjs` fails otherwise).
+- With a sea, every word has a dark edge and a soft shadow. Without one, the video is drawn as before.
+- Tried in Chrome from 320 to 1440 wide, with two finished videos; in Safari's engine the sea was drawn, but songs cannot play there in our test machine. Not tried on a real phone. Risk: medium.
+
+## 2026-12-28 - Claude - The helper is always the headphones
+Donovan said yes. The cartoon turtle, bird, lantern, dove, robot, ray and seed are gone from the helper, with the setting that chose them. Anyone who had picked one gets the headphones; where the helper sits, its side and calm motion are kept. Only Sere's copy of `dimau-companion.js` changed.
+
+## 2026-12-28 - Claude - The helper button shows real-looking headphones
+Donovan said yes. The purple cartoon face with headphones is replaced by a picture of headphones made in Blender: `sere-headphones-20261228.webp`, how it is made in `docs/HEADPHONES.md`. It sits on a pale disc so that it shows on dark photos. Same place, size, dragging, chat and settings, on all four pages. If the picture cannot be fetched, plain drawn headphones show. The other characters a visitor can choose in the helper's settings are still drawings. `dimau-companion.js` now differs from the shared copy in this one place. Test: `tests/companion-headphones.test.mjs`. Not tried on a real phone. Risk: low.
+
+## 28 December 2026 · Codex · Open Sere Music Studio from the library and lyric editor
+
+Connect the existing Sere library and transcription editor to the music workspace in a separate tab. Preserve private drafts, music rights and the existing frame policy. All 64 local tests passed with local asset assembly and navigation checks on both pages at 320, 390, 768 and 1440 pixels.
+
+## 2026-12-27 - Claude - Sere opens when addresses outside it do not answer
+- One bar of signal: an address is neither answered nor refused. Google's letters (a style file) stood in the way of everything, so Sere stayed empty for as long as it took. After 3 seconds the page now goes on in the device's own letters, and Google's are put in when they come.
+- Scripts from other addresses held back our own when written with `defer` before them, as those run in order. They are `async` now, or stand after every script of ours. **Keep it so for any new one**; `tests/weak-signal.test.mjs` fails otherwise.
+- On the front page the drawn guide starts with our own scripts, not at DOMContentLoaded: that also waits for the visit counter Cloudflare adds to the live page. If Volau's guide does not come, its room goes after 8 seconds once nothing arrives any more (`sere-still.js`).
+- All four pages. Tried in Chrome with every outside address silent, at 320, 390 and 1440: drawn after about 3 seconds; before, still empty after 9. With signal the pages look the same as before.
+- Sere keeps no copy on the phone, so when Sere's own address does not answer it still cannot open.
+- **iPhones (same day, after the Red Team):** Safari's engine draws nothing while any style file for the screen is on its way, also one put in later. So the copy put back after 3 seconds goes in as a style file for print, and is switched to the screen once it has come. Tried in Safari's engine (WebKitGTK 2.52) and Chrome with every outside address silent, and with Google's letters 5 seconds late: drawn after about 3 seconds, and the letters still come. Not tried on a real iPhone. Keep `media='print'` in `fontWait`; the test fails without it.
+
+## 2026-12-27 - Claude - No code runs from public library sites
+Owner approved on 27 Dec 2026 (Dimau Bati follow-up). `cdn.jsdelivr.net` is off the list in `cloudflare/_headers`. The speech listener in `transcribe-worker.js` is ours now. It comes from Volau's shared copy (`volau.dimau-fintech.com/shared-code/`, made by `scripts/build-shared-code.mjs` in the volau repo). The speech model itself (data, not code) still comes from Hugging Face. To add an outside library, keep an exact version on a Dimau site; do not add a public library site back to the list. Tried in a real browser at 1440 and 390 wide with the new rules on: nothing refused.
+
+## 2026-12-27 - Claude - Only named places may run code on the page
+Owner approved on 27 Dec 2026, after the Dimau Bati check. The page rules in `cloudflare/_headers` now list where scripts may come from; the browser refuses any other. Who may frame the page is unchanged. Tried on the live site at 390 and 1440 wide before merging: nothing refused. **A script from a new address must be added to that list or it will not run.**
+
+## 2026-12-26 - Claude - Easier to find on Google
+- Owner approved. The front page now tells search engines the app's name, what it does and who runs it (a small block in the page head). Nothing on the screen changed.
+- The block names the company as Dimau Group (Dimau Group Pte Limited, dimaugroup.com), the same as the foot of the page. It first said Dimau Fintech. A test holds it there.
+- Films, Practise and the studio gave search engines an address ending in `.html`, which only forwards. They now give the address that opens, the same one as in `sitemap.xml`.
+- `tests/search-details.test.mjs` keeps the block, the page heads and the sitemap in step.
+
 ## 2026-12-22 - Codex - Browser icon (Ops 3852)
 - Added /favicon.ico from the existing icon-192.png after Chrome returned 404 at desktop and phone widths.
 - Red team (Claude, 23 Dec): cached for a day like the other pictures; `tests/favicon.test.mjs` checks the file and the published copy.

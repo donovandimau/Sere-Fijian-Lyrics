@@ -10,5 +10,15 @@
     if (!document.querySelector('.discover [data-dimau-topic-panel]')) root.classList.add('sere-no-guide');
   }
   function later() { setTimeout(settle, 400); }
+  // One bar of signal: Volau never answers, so the load event never comes. Once nothing at all has arrived for 4 seconds, and 8 have passed,
+  // the guide's room goes. A line that is only slow keeps it. If the guide comes after all, it is still shown.
+  function weak() {
+    if (document.readyState === 'complete' || document.querySelector('.discover [data-dimau-topic-panel]')) return;
+    var last = 0;
+    try { performance.getEntriesByType('resource').forEach(function (r) { last = Math.max(last, r.responseEnd); }); } catch (e) {}
+    if (performance.now() < 8000 || performance.now() - last < 4000) return void setTimeout(weak, 500);
+    document.documentElement.classList.add('sere-no-guide');
+  }
+  setTimeout(weak, 4000);
   if (document.readyState === 'complete') later(); else addEventListener('load', later);
 })();

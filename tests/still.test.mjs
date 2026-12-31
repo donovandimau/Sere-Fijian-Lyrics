@@ -10,18 +10,18 @@ const html = read('index.html'), still = read('sere-still.css'), front = read('s
 const head = html.slice(0, html.indexOf('</head>')), body = html.slice(html.indexOf('<body'));
 const clamp = (v, lo, hi) => (v < lo ? lo : v > hi ? hi : v);
 
-// The custom properties on .discover at one window width: the first block, then each @media block that applies, in file order.
-function held(vw) {
+// The custom properties on .discover at one window size: the first block, then each @media block that applies, in file order.
+function held(vw, vh = 900) {
   const vars = {};
   const take = text => { for (const m of text.matchAll(/(--s[a-z]+):([^;}]+)/g)) vars[m[1]] = m[2].trim(); };
   take(still.match(/\nbody\.sere-home \.discover\{([^}]+)\}/)[1]);
-  for (const m of still.matchAll(/@media \((min|max)-width:(\d+)px\)\{body\.sere-home \.discover\{([^}]+)\}\}/g))
-    if (m[1] === 'min' ? vw >= +m[2] : vw <= +m[2]) take(m[3]);
+  for (const m of still.matchAll(/@media \((min|max)-width:(\d+)px\)(?: and \(min-height:(\d+)px\))?\{body\.sere-home \.discover\{([^}]+)\}\}/g))
+    if ((m[1] === 'min' ? vw >= +m[2] : vw <= +m[2]) && vh >= +(m[3] || 0)) take(m[4]);
   return vars;
 }
 // The deck's height as sere-still.css works it out, in real pixels on screen.
 function cssDeckHeight(vw, vh) {
-  const v = held(vw), px = name => parseFloat(v[name]), z = +v['--sz'];
+  const v = held(vw, vh), px = name => parseFloat(v[name]), z = +v['--sz'];
   const above = clamp(px('--sh') + clamp(vw * 0.016, 14, 30) * z, 64, 280);
   const tall = (vh - above - 80) * 4 / 3;
   const gutter = clamp(vw * 0.04, 16, 72);
@@ -32,7 +32,7 @@ function cssDeckHeight(vw, vh) {
 function scriptDeckHeight(vw, vh) {
   const source = deck.match(/let above = 0, aboveFor = -1;\s*function sizeDeck\(\) \{[\s\S]*?\r?\n    \}\r?\n/);
   assert.ok(source, 'dimau-deck.js still has sizeDeck');
-  const v = held(vw), z = +v['--sz'], gutter = clamp(vw * 0.04, 16, 72), set = {};
+  const v = held(vw, vh), z = +v['--sz'], gutter = clamp(vw * 0.04, 16, 72), set = {};
   const root = {currentCSSZoom: z, clientWidth: (vw - 2 * gutter) / z, parentElement: null, getClientRects: () => [1],
     getBoundingClientRect: () => ({top: parseFloat(v['--sh']) + clamp(vw * 0.016, 14, 30) * z}), style: {setProperty: (k, val) => { set[k] = val; }}};
   const doc = {documentElement: {clientHeight: vh, clientWidth: vw}, compatMode: 'CSS1Compat'};
@@ -74,15 +74,17 @@ test('the empty deck takes the height the deck script will give it', () => {
 });
 
 test('the held deck height and header height match what Chrome showed on the built page', () => {
-  // [window width, window height, header height, deck height], measured 24 Dec 2026.
-  const seen = [[320, 640, 153, 210], [360, 740, 153, 237], [375, 667, 153, 248], [390, 844, 153, 258], [412, 915, 153, 272],
-    [430, 932, 153, 283], [480, 900, 153, 314], [540, 900, 153, 351], [600, 900, 153, 389], [640, 360, 153, 196], [844, 390, 105, 256],
-    [641, 900, 105, 401], [768, 1024, 105, 477], [820, 1180, 105, 508], [899, 900, 105, 555], [900, 900, 105, 435], [901, 700, 61, 435],
+  // [window width, window height, header height, deck height], measured 24 Dec 2026; up to 900px wide measured
+  // again on 29 Dec 2026, when the header became one row there and two rows only on an upright phone.
+  const seen = [[320, 640, 109, 210], [360, 740, 109, 237], [375, 667, 109, 248], [390, 844, 109, 258], [412, 915, 109, 272],
+    [430, 932, 109, 283], [480, 900, 109, 314], [540, 900, 109, 351], [600, 900, 109, 389], [480, 320, 61, 196], [568, 320, 61, 196],
+    [640, 360, 61, 221], [640, 500, 61, 361], [640, 501, 109, 314], [667, 375, 61, 256], [844, 390, 61, 256],
+    [641, 900, 61, 401], [768, 1024, 61, 477], [820, 1180, 61, 508], [899, 900, 61, 555], [900, 900, 61, 435], [901, 700, 61, 435],
     [1024, 768, 61, 492], [1080, 1920, 61, 518], [1280, 720, 61, 575], [1280, 500, 61, 355], [1366, 768, 61, 621], [1440, 900, 61, 686],
     [1536, 864, 61, 714], [1680, 1050, 61, 797], [1799, 1000, 61, 846], [1800, 1000, 69.8, 835.2], [1920, 1080, 69.8, 912],
     [1920, 600, 69.8, 433.2], [2299, 1300, 69.8, 1088.4], [2300, 1300, 80.8, 1093.3], [2560, 1440, 80.8, 1213.6]];
   for (const [vw, vh, header, height] of seen) {
-    assert.equal(parseFloat(held(vw)['--sh']), header, `header at ${vw}`);
+    assert.equal(parseFloat(held(vw, vh)['--sh']), header, `header at ${vw}x${vh}`);
     assert.ok(Math.abs(cssDeckHeight(vw, vh) - height) <= 1, `${vw}x${vh}: held ${cssDeckHeight(vw, vh).toFixed(1)}, seen ${height}`);
   }
 });
