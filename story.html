@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sere — Searchable Fijian Song Lyrics Story</title>
+<meta name="description" content="Search, read and sing along to Fijian songs, hymns and island classics on Sere.">
+<meta name="theme-color" content="#1b120d">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#1b120d;color:#f6ede4;font-family:system-ui,-apple-system,sans-serif;overflow-x:clip}
+.st-nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(18px,4vw,48px)}
+.st-nav a{color:#f6ede4;text-decoration:none;font-size:.86rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.st-pill{border:1px solid #c88d55;border-radius:999px;padding:8px 16px;min-height:40px;display:inline-flex;align-items:center}
+.st-track{position:relative;height:300svh}
+.st-stage{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center}
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.st-beat{position:absolute;left:clamp(20px,5vw,72px);right:clamp(20px,5vw,72px);top:50%;transform:translateY(-50%);max-width:620px;z-index:4;transition:opacity .12s linear}
+.st-eyebrow{font-size:.76rem;letter-spacing:.22em;text-transform:uppercase;color:#c88d55;margin:0 0 12px}
+.st-beat h1,.st-beat h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(2.1rem,5vw,4rem);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;text-shadow:0 4px 24px rgba(0,0,0,.6)}
+.st-beat h1 em,.st-beat h2 em{font-style:italic;color:#f6ede4}
+.st-beat p{font-size:clamp(.96rem,1.3vw,1.08rem);line-height:1.6;opacity:.84;margin:0 0 22px;max-width:48ch}
+.st-cta{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 22px;border-radius:999px;background:#c88d55;color:#1b120d;font-weight:700;text-decoration:none}
+@media(prefers-reduced-motion:reduce){.st-track{height:auto}.st-stage{position:relative;min-height:90svh}.st-beat:not(#b1){display:none}}
+</style>
+</head>
+<body>
+<header class="st-nav">
+  <a href="/">Sere</a>
+  <a class="st-pill" href="/">Open Sere →</a>
+</header>
+<div class="st-track" id="track">
+  <div class="st-stage">
+    <canvas id="cv" aria-hidden="true"></canvas>
+    <div class="st-beat" id="b1">
+      <p class="st-eyebrow">Coffee Spiral · Fiji Songbook</p>
+      <h1>Every verse and <em>island chorus.</em></h1>
+      <p>Search Fijian classics, sigidrigi favourites and hymns in seconds — built for guitars, grog bowls and choirs.</p>
+      <a class="st-cta" href="/">Open Sere →</a>
+    </div>
+    <div class="st-beat" id="b2" style="opacity:0;pointer-events:none">
+      <p class="st-eyebrow">Fast Mobile Songbook</p>
+      <h2>Find any lyric <em>even on slow data.</em></h2>
+      <p>Clean readable verses with zero clutter so everyone can sing together.</p>
+    </div>
+    <div class="st-beat" id="b3" style="opacity:0;pointer-events:none">
+      <p class="st-eyebrow">Sing Along</p>
+      <h2>Search Sere <em>right now.</em></h2>
+      <p>Fiji’s living songbook in your pocket.</p>
+      <a class="st-cta" href="/">Browse Lyrics →</a>
+    </div>
+  </div>
+</div>
+<script>
+const track=document.getElementById('track'),cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+const b1=document.getElementById('b1'),b2=document.getElementById('b2'),b3=document.getElementById('b3');
+const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const smooth=(e0,e1,x)=>{const t=clamp((x-e0)/(e1-e0));return t*t*(3-2*t);};
+let s=0;
+function draw(now){
+  const dpr=Math.min(devicePixelRatio||1,1.6);
+  const W=cv.width=Math.max(1,Math.round(cv.clientWidth*dpr)),H=cv.height=Math.max(1,Math.round(cv.clientHeight*dpr));
+  const span=Math.max(1,track.offsetHeight-innerHeight);
+  const target=reduced?0:clamp(-track.getBoundingClientRect().top/span);
+  s+=(target-s)*(reduced?1:.14);
+  const o1=1-smooth(.18,.34,s),o2=smooth(.30,.44,s)*(1-smooth(.64,.76,s)),o3=smooth(.72,.86,s);
+  b1.style.opacity=o1;b1.style.pointerEvents=o1>.4?'auto':'none';
+  b2.style.opacity=o2;b2.style.pointerEvents=o2>.4?'auto':'none';
+  b3.style.opacity=o3;b3.style.pointerEvents=o3>.4?'auto':'none';
+  ctx.globalCompositeOperation='source-over';ctx.fillStyle='#1b120d';ctx.fillRect(0,0,W,H);
+  const cx=W*.72,cy=H*.5,t=(now||0)/1000;for(let i=0;i<42;i++){const ang=i*.35+s*4.2+t*.2,rad=(i/42)*Math.min(W,H)*.46;ctx.strokeStyle='rgba(200,141,85,'+(0.08+(i/42)*.26).toFixed(3)+')';ctx.lineWidth=(1+i/28)*dpr;ctx.beginPath();ctx.arc(cx,cy,rad,ang,ang+1.1);ctx.stroke();}
+  if(!reduced&&!document.hidden)requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>
